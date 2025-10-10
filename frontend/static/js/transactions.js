@@ -1,0 +1,161 @@
+async function loadTransactions() {
+    const page = document.getElementById('transactions-page');
+    page.innerHTML = `
+        <div class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-exchange-alt"></i> Transaction Management</h2>
+                <button class="btn btn-primary" onclick="showAddTransactionModal()">
+                    <i class="fas fa-plus"></i> Add Transaction
+                </button>
+            </div>
+            <div class="search-box">
+                <select id="transaction-type-filter" onchange="loadTransactions()">
+                    <option value="">All Types</option>
+                    <option value="INCOME">Income</option>
+                    <option value="EXPENSE">Expense</option>
+                </select>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Reference</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactions-tbody">
+                        <tr><td colspan="7" class="loading">Loading transactions...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="transaction-modal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="transaction-modal-title">Add Transaction</h2>
+                    <button class="close-modal" onclick="closeModal('transaction-modal')">&times;</button>
+                </div>
+                <form id="transaction-form">
+                    <input type="hidden" id="transaction-id">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Type *</label>
+                            <select id="transaction-type" required>
+                                <option value="INCOME">Income</option>
+                                <option value="EXPENSE">Expense</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Date *</label>
+                            <input type="date" id="transaction-date" required>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label>Category</label>
+                            <input type="text" id="transaction-category">
+                        </div>
+                        <div class="form-group">
+                            <label>Amount *</label>
+                            <input type="number" id="transaction-amount" required min="0" step="0.01">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="transaction-description" rows="2"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Reference</label>
+                        <input type="text" id="transaction-reference">
+                    </div>
+                    <div class="action-buttons">
+                        <button type="submit" class="btn btn-primary">Save Transaction</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('transaction-modal')">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    `;
+
+    try {
+        const type = document.getElementById('transaction-type-filter')?.value || '';
+        const url = type ? `/transactions/?type=${type}` : '/transactions/';
+        const transactions = await apiRequest(url);
+        displayTransactions(transactions);
+    } catch (error) {
+        showAlert('Error loading transactions: ' + error.message, 'error');
+    }
+}
+
+function displayTransactions(transactions) {
+    const tbody = document.getElementById('transactions-tbody');
+    if (transactions.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No transactions found</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = transactions.map(t => `
+        <tr>
+            <td>${formatDate(t.transaction_date)}</td>
+            <td><span class="badge ${t.type === 'INCOME' ? 'badge-success' : 'badge-danger'}">${t.type}</span></td>
+            <td>${t.category || '-'}</td>
+            <td>${t.description || '-'}</td>
+            <td class="text-right">${formatCurrency(t.amount)}</td>
+            <td>${t.reference || '-'}</td>
+            <td>
+                <button class="btn btn-sm btn-danger" onclick="deleteTransaction(${t.id})">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+function showAddTransactionModal() {
+    document.getElementById('transaction-modal-title').textContent = 'Add Transaction';
+    document.getElementById('transaction-form').reset();
+    document.getElementById('transaction-id').value = '';
+    document.getElementById('transaction-date').valueAsDate = new Date();
+    showModal('transaction-modal');
+}
+
+document.addEventListener('submit', async function(e) {
+    if (e.target.id === 'transaction-form') {
+        e.preventDefault();
+        const data = {
+            type: document.getElementById('transaction-type').value,
+            transaction_date: document.getElementById('transaction-date').value,
+            category: document.getElementById('transaction-category').value,
+            amount: parseFloat(document.getElementById('transaction-amount').value),
+            description: document.getElementById('transaction-description').value,
+            reference: document.getElementById('transaction-reference').value
+        };
+
+        try {
+            await apiRequest('/transactions/', { method: 'POST', body: JSON.stringify(data) });
+            showAlert('Transaction created successfully', 'success');
+            closeModal('transaction-modal');
+            loadTransactions();
+        } catch (error) {
+            showAlert('Error: ' + error.message, 'error');
+        }
+    }
+});
+
+async function deleteTransaction(id) {
+    if (!confirm('Are you sure you want to delete this transaction?')) return;
+    
+    try {
+        await apiRequest(`/transactions/${id}`, { method: 'DELETE' });
+        showAlert('Transaction deleted successfully', 'success');
+        loadTransactions();
+    } catch (error) {
+        showAlert('Error: ' + error.message, 'error');
+    }
+}
