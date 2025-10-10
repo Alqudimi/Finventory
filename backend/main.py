@@ -128,7 +128,91 @@ app.mount("/static", StaticFiles(directory="frontend/static"), name="static")
 
 @app.get("/")
 async def root():
-    return FileResponse("frontend/templates/index.html")
+    return FileResponse("frontend/templates/login.html")
+
+@app.get("/login.html")
+async def login():
+    return FileResponse("frontend/templates/login.html")
+
+@app.get("/register.html")
+async def register():
+    return FileResponse("frontend/templates/register.html")
+
+@app.get("/dashboard.html")
+async def dashboard():
+    return FileResponse("frontend/templates/dashboard.html")
+
+@app.get("/customers.html")
+async def customers():
+    return FileResponse("frontend/templates/customers.html")
+
+@app.get("/suppliers.html")
+async def suppliers():
+    return FileResponse("frontend/templates/suppliers.html")
+
+@app.get("/products.html")
+async def products():
+    return FileResponse("frontend/templates/products.html")
+
+@app.get("/invoices.html")
+async def invoices():
+    return FileResponse("frontend/templates/invoices.html")
+
+@app.get("/payments.html")
+async def payments():
+    return FileResponse("frontend/templates/payments.html")
+
+@app.get("/recurring-invoices.html")
+async def recurring_invoices():
+    return FileResponse("frontend/templates/recurring-invoices.html")
+
+@app.get("/purchases.html")
+async def purchases():
+    return FileResponse("frontend/templates/purchases.html")
+
+@app.get("/warehouses.html")
+async def warehouses():
+    return FileResponse("frontend/templates/warehouses.html")
+
+@app.get("/transactions.html")
+async def transactions():
+    return FileResponse("frontend/templates/transactions.html")
+
+@app.get("/bank-accounts.html")
+async def bank_accounts():
+    return FileResponse("frontend/templates/bank-accounts.html")
+
+@app.get("/budgets.html")
+async def budgets():
+    return FileResponse("frontend/templates/budgets.html")
+
+@app.get("/assets.html")
+async def assets():
+    return FileResponse("frontend/templates/assets.html")
+
+@app.get("/analytics.html")
+async def analytics():
+    return FileResponse("frontend/templates/analytics.html")
+
+@app.get("/reports.html")
+async def reports():
+    return FileResponse("frontend/templates/reports.html")
+
+@app.get("/audit-logs.html")
+async def audit_logs():
+    return FileResponse("frontend/templates/audit-logs.html")
+
+@app.get("/taxes.html")
+async def taxes():
+    return FileResponse("frontend/templates/taxes.html")
+
+@app.get("/currencies.html")
+async def currencies():
+    return FileResponse("frontend/templates/currencies.html")
+
+@app.get("/favicon.ico")
+async def favicon():
+    return FileResponse("frontend/static/favicon.svg", media_type="image/svg+xml")
 
 @app.get("/health")
 async def health():

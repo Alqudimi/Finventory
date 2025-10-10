@@ -106,7 +106,24 @@ function logout() {
 }
 
 function showLogin() {
-    window.location.href = '/';
+    window.location.href = '/login.html';
+}
+
+function checkAuth() {
+    const token = getToken();
+    if (!token) {
+        window.location.href = '/login.html';
+    }
+}
+
+function setCurrentPageUser() {
+    const user = getCurrentUser();
+    if (user) {
+        const userNameEl = document.getElementById('user-name');
+        const userRoleEl = document.getElementById('user-role');
+        if (userNameEl) userNameEl.textContent = user.full_name || user.username;
+        if (userRoleEl) userRoleEl.textContent = user.role;
+    }
 }
 
 function showDashboard() {

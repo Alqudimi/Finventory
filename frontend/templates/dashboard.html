@@ -3,73 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accounting & Inventory Management System</title>
+    <title>Dashboard - Accounting System</title>
     <link rel="stylesheet" href="/static/css/styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <div id="login-page" class="auth-container">
-        <div class="auth-card">
-            <h1><i class="fas fa-chart-line"></i> Accounting System</h1>
-            <p>Sign in to your account</p>
-            <form id="login-form">
-                <div class="form-group">
-                    <label for="username">Username</label>
-                    <input type="text" id="username" required>
-                </div>
-                <div class="form-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" required>
-                </div>
-                <button type="submit" class="btn btn-primary btn-full">Sign In</button>
-                <p class="text-center mt-20">
-                    <small>Don't have an account? <a href="#" onclick="showRegister(); return false;">Register here</a></small>
-                </p>
-                <p class="text-center mt-20">
-                    <small>Test credentials: admin/admin, accountant/accountant, inventory/inventory</small>
-                </p>
-            </form>
-        </div>
-    </div>
-
-    <div id="register-page" class="auth-container" style="display: none;">
-        <div class="auth-card">
-            <h1><i class="fas fa-user-plus"></i> Register</h1>
-            <p>Create a new account</p>
-            <form id="register-form">
-                <div class="form-group">
-                    <label for="reg-username">Username</label>
-                    <input type="text" id="reg-username" required>
-                </div>
-                <div class="form-group">
-                    <label for="reg-email">Email</label>
-                    <input type="email" id="reg-email" required>
-                </div>
-                <div class="form-group">
-                    <label for="reg-fullname">Full Name</label>
-                    <input type="text" id="reg-fullname" required>
-                </div>
-                <div class="form-group">
-                    <label for="reg-password">Password</label>
-                    <input type="password" id="reg-password" required>
-                </div>
-                <div class="form-group">
-                    <label for="reg-role">Role</label>
-                    <select id="reg-role" required>
-                        <option value="ADMIN">Admin</option>
-                        <option value="ACCOUNTANT">Accountant</option>
-                        <option value="INVENTORY_MANAGER">Inventory Manager</option>
-                    </select>
-                </div>
-                <button type="submit" class="btn btn-primary btn-full">Register</button>
-                <p class="text-center mt-20">
-                    <small>Already have an account? <a href="#" onclick="showLoginPage(); return false;">Sign in</a></small>
-                </p>
-            </form>
-        </div>
-    </div>
-
-    <div id="dashboard-page" class="dashboard" style="display: none;">
+    <div class="dashboard">
         <header class="app-header">
             <div class="header-left">
                 <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">
@@ -103,7 +42,7 @@
                         <i class="fas fa-chevron-down"></i>
                     </div>
                     <div class="user-menu" id="user-menu">
-                        <a href="#" onclick="showPage('dashboard-content'); return false;"><i class="fas fa-home"></i> Dashboard</a>
+                        <a href="/dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
                         <a href="#" onclick="showProfile(); return false;"><i class="fas fa-user-circle"></i> My Profile</a>
                         <a href="#" onclick="showSettings(); return false;"><i class="fas fa-cog"></i> Settings</a>
                         <hr>
@@ -121,82 +60,82 @@
             <nav class="sidebar-nav">
                 <div class="nav-section">
                     <div class="nav-section-title">Main</div>
-                    <a class="nav-link active" data-page="dashboard-content" onclick="showPage('dashboard-content')">
+                    <a class="nav-link active" href="/dashboard.html">
                         <i class="fas fa-home"></i> Dashboard
                     </a>
                 </div>
                 
                 <div class="nav-section">
                     <div class="nav-section-title">Sales & Customers</div>
-                    <a class="nav-link" data-page="customers-page" onclick="showPage('customers-page'); loadCustomers();">
+                    <a class="nav-link" href="/customers.html">
                         <i class="fas fa-users"></i> Customers
                     </a>
-                    <a class="nav-link" data-page="invoices-page" onclick="showPage('invoices-page'); loadInvoices();">
+                    <a class="nav-link" href="/invoices.html">
                         <i class="fas fa-file-invoice"></i> Invoices
                     </a>
-                    <a class="nav-link" data-page="payments-page" onclick="showPage('payments-page'); loadPayments();">
+                    <a class="nav-link" href="/payments.html">
                         <i class="fas fa-credit-card"></i> Payments
                     </a>
-                    <a class="nav-link" data-page="recurring-invoices-page" onclick="showPage('recurring-invoices-page'); loadRecurringInvoices();">
+                    <a class="nav-link" href="/recurring-invoices.html">
                         <i class="fas fa-redo"></i> Recurring Invoices
                     </a>
                 </div>
 
                 <div class="nav-section">
                     <div class="nav-section-title">Purchases</div>
-                    <a class="nav-link" data-page="suppliers-page" onclick="showPage('suppliers-page'); loadSuppliers();">
+                    <a class="nav-link" href="/suppliers.html">
                         <i class="fas fa-truck"></i> Suppliers
                     </a>
-                    <a class="nav-link" data-page="purchases-page" onclick="showPage('purchases-page'); loadPurchases();">
+                    <a class="nav-link" href="/purchases.html">
                         <i class="fas fa-shopping-cart"></i> Purchases
                     </a>
                 </div>
 
                 <div class="nav-section">
                     <div class="nav-section-title">Inventory</div>
-                    <a class="nav-link" data-page="products-page" onclick="showPage('products-page'); loadProducts();">
+                    <a class="nav-link" href="/products.html">
                         <i class="fas fa-box"></i> Products
                     </a>
-                    <a class="nav-link" data-page="warehouses-page" onclick="showPage('warehouses-page'); loadWarehouses();">
+                    <a class="nav-link" href="/warehouses.html">
                         <i class="fas fa-warehouse"></i> Warehouses
                     </a>
                 </div>
 
                 <div class="nav-section">
                     <div class="nav-section-title">Finance</div>
-                    <a class="nav-link" data-page="transactions-page" onclick="showPage('transactions-page'); loadTransactions();">
+                    <a class="nav-link" href="/transactions.html">
                         <i class="fas fa-exchange-alt"></i> Transactions
                     </a>
-                    <a class="nav-link" data-page="bank-accounts-page" onclick="showPage('bank-accounts-page'); loadBankAccounts();">
+                    <a class="nav-link" href="/bank-accounts.html">
                         <i class="fas fa-university"></i> Bank Accounts
                     </a>
-                    <a class="nav-link" data-page="budgets-page" onclick="showPage('budgets-page'); loadBudgets();">
+                    <a class="nav-link" href="/budgets.html">
                         <i class="fas fa-calculator"></i> Budgets
                     </a>
-                    <a class="nav-link" data-page="assets-page" onclick="showPage('assets-page'); loadAssets();">
+                    <a class="nav-link" href="/assets.html">
                         <i class="fas fa-building"></i> Fixed Assets
                     </a>
                 </div>
 
                 <div class="nav-section">
                     <div class="nav-section-title">Reports & Analytics</div>
-                    <a class="nav-link" data-page="analytics-page" onclick="showPage('analytics-page'); loadAnalytics();">
+                    <a class="nav-link" href="/analytics.html">
                         <i class="fas fa-chart-bar"></i> Analytics
                     </a>
-                    <a class="nav-link" data-page="reports-page" onclick="showPage('reports-page');">
+                    <a class="nav-link" href="/reports.html">
                         <i class="fas fa-file-alt"></i> Reports
                     </a>
-                    <a class="nav-link" data-page="audit-logs-page" onclick="showPage('audit-logs-page'); loadAuditLogs();">
+                    <a class="nav-link" href="/audit-logs.html">
                         <i class="fas fa-history"></i> Audit Logs
                     </a>
                 </div>
 
                 <div class="nav-section">
                     <div class="nav-section-title">Settings</div>
-                    <a class="nav-link" data-page="taxes-page" onclick="showPage('taxes-page'); loadTaxes();">
+                    <a class="nav-link" href="/taxes.html">
                         <i class="fas fa-percentage"></i> Taxes
                     </a>
-                    <a class="nav-link" data-page="currencies-page" onclick="showPage('currencies-page'); loadCurrencies();">
+                    <a class="nav-link" href="/currencies.html">
                         <i class="fas fa-dollar-sign"></i> Currencies
                     </a>
                 </div>
@@ -211,7 +150,7 @@
                 </div>
             </div>
 
-            <div id="dashboard-content" class="page active">
+            <div class="page active">
                 <div class="stats-grid">
                     <div class="stat-card">
                         <div class="stat-card-header">
@@ -346,24 +285,6 @@
                     </div>
                 </div>
             </div>
-
-            <div id="customers-page" class="page"></div>
-            <div id="suppliers-page" class="page"></div>
-            <div id="products-page" class="page"></div>
-            <div id="transactions-page" class="page"></div>
-            <div id="invoices-page" class="page"></div>
-            <div id="purchases-page" class="page"></div>
-            <div id="payments-page" class="page"></div>
-            <div id="recurring-invoices-page" class="page"></div>
-            <div id="taxes-page" class="page"></div>
-            <div id="currencies-page" class="page"></div>
-            <div id="bank-accounts-page" class="page"></div>
-            <div id="budgets-page" class="page"></div>
-            <div id="assets-page" class="page"></div>
-            <div id="warehouses-page" class="page"></div>
-            <div id="analytics-page" class="page"></div>
-            <div id="reports-page" class="page"></div>
-            <div id="audit-logs-page" class="page"></div>
         </main>
 
         <footer class="app-footer">
@@ -375,10 +296,10 @@
                 <div class="footer-section">
                     <h4>Quick Links</h4>
                     <ul>
-                        <li><a href="#" onclick="showPage('dashboard-content'); return false;">Dashboard</a></li>
-                        <li><a href="#" onclick="showPage('customers-page'); loadCustomers(); return false;">Customers</a></li>
-                        <li><a href="#" onclick="showPage('products-page'); loadProducts(); return false;">Products</a></li>
-                        <li><a href="#" onclick="showPage('reports-page'); return false;">Reports</a></li>
+                        <li><a href="/dashboard.html">Dashboard</a></li>
+                        <li><a href="/customers.html">Customers</a></li>
+                        <li><a href="/products.html">Products</a></li>
+                        <li><a href="/reports.html">Reports</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
@@ -387,7 +308,7 @@
                         <li><a href="#" onclick="showHelp(); return false;">Help Center</a></li>
                         <li><a href="#" onclick="showDocumentation(); return false;">Documentation</a></li>
                         <li><a href="#" onclick="showContact(); return false;">Contact Us</a></li>
-                        <li><a href="#" onclick="showPage('audit-logs-page'); loadAuditLogs(); return false;">Activity Log</a></li>
+                        <li><a href="/audit-logs.html">Activity Log</a></li>
                     </ul>
                 </div>
                 <div class="footer-section">
@@ -407,66 +328,11 @@
     </div>
 
     <script src="/static/js/app.js"></script>
-    <script src="/static/js/customers.js"></script>
-    <script src="/static/js/suppliers.js"></script>
-    <script src="/static/js/products.js"></script>
-    <script src="/static/js/transactions.js"></script>
-    <script src="/static/js/invoices.js"></script>
-    <script src="/static/js/purchases.js"></script>
-    <script src="/static/js/payments.js"></script>
-    <script src="/static/js/settings.js"></script>
-    <script src="/static/js/finance.js"></script>
-    <script src="/static/js/analytics.js"></script>
-    <script src="/static/js/reports.js"></script>
-    <script src="/static/js/audit.js"></script>
     <script>
-        function showLoginPage() {
-            document.getElementById('login-page').style.display = 'flex';
-            document.getElementById('register-page').style.display = 'none';
-        }
-
-        function showRegister() {
-            document.getElementById('login-page').style.display = 'none';
-            document.getElementById('register-page').style.display = 'flex';
-        }
-
-        document.getElementById('login-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const username = document.getElementById('username').value;
-            const password = document.getElementById('password').value;
-
-            try {
-                await login(username, password);
-                showDashboard();
-                loadDashboard();
-            } catch (error) {
-                alert('Login failed: ' + error.message);
-            }
-        });
-
-        document.getElementById('register-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            const userData = {
-                username: document.getElementById('reg-username').value,
-                email: document.getElementById('reg-email').value,
-                full_name: document.getElementById('reg-fullname').value,
-                password: document.getElementById('reg-password').value,
-                role: document.getElementById('reg-role').value
-            };
-
-            try {
-                await register(userData);
-                alert('Registration successful! Please login.');
-                showLoginPage();
-            } catch (error) {
-                alert('Registration failed: ' + error.message);
-            }
-        });
-
-        initializeAuth();
-
-        // Close user menu when clicking outside
+        checkAuth();
+        setCurrentPageUser();
+        loadDashboard();
+        
         document.addEventListener('click', function(event) {
             const userDropdown = document.querySelector('.user-dropdown');
             const userMenu = document.getElementById('user-menu');
@@ -476,47 +342,15 @@
             }
         });
 
-        // Global search functionality
-        setTimeout(() => {
-            const searchInput = document.getElementById('global-search');
-            if (searchInput) {
-                searchInput.addEventListener('input', function(e) {
-                    const searchTerm = e.target.value.toLowerCase();
-                    if (searchTerm.length > 2) {
-                        console.log('Searching for:', searchTerm);
-                        // Search functionality can be implemented here
-                    }
-                });
-            }
-        }, 100);
-
-        // Mobile responsive sidebar initialization
-        setTimeout(() => {
-            if (window.innerWidth <= 768) {
-                const sidebar = document.getElementById('app-sidebar');
-                const mainContent = document.querySelector('.main-content');
-                const footer = document.querySelector('.app-footer');
-                
-                if (sidebar) sidebar.classList.add('collapsed');
-                if (mainContent) mainContent.classList.add('expanded');
-                if (footer) footer.classList.add('expanded');
-            }
-        }, 100);
-
-        // Handle window resize
-        window.addEventListener('resize', function() {
-            const sidebar = document.getElementById('app-sidebar');
-            const mainContent = document.querySelector('.main-content');
-            const footer = document.querySelector('.app-footer');
-            
-            if (window.innerWidth <= 768) {
-                if (sidebar && !sidebar.classList.contains('collapsed')) {
-                    sidebar.classList.add('collapsed');
-                    if (mainContent) mainContent.classList.add('expanded');
-                    if (footer) footer.classList.add('expanded');
+        const searchInput = document.getElementById('global-search');
+        if (searchInput) {
+            searchInput.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                if (searchTerm.length > 2) {
+                    console.log('Searching for:', searchTerm);
                 }
-            }
-        });
+            });
+        }
     </script>
 </body>
 </html>

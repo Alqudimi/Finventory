@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Accounting System</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="app-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Accounting Pro</span>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search customers, products, invoices..." id="global-search">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="header-btn" onclick="showNotifications()" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <div class="user-dropdown">
+                    <div class="user-info" onclick="toggleUserMenu()">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <div id="user-name" class="user-name">User</div>
+                            <div id="user-role" class="user-role">Role</div>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="user-menu" id="user-menu">
+                        <a href="/dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                        <a href="#" onclick="showProfile(); return false;"><i class="fas fa-user-circle"></i> My Profile</a>
+                        <a href="#" onclick="showSettings(); return false;"><i class="fas fa-cog"></i> Settings</a>
+                        <hr>
+                        <a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <aside class="sidebar" id="app-sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-chart-line"></i> Accounting Pro</h2>
+                <p>Enterprise Management</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a class="nav-link" href="/dashboard.html">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Sales & Customers</div>
+                    <a class="nav-link" href="/customers.html">
+                        <i class="fas fa-users"></i> Customers
+                    </a>
+                    <a class="nav-link" href="/invoices.html">
+                        <i class="fas fa-file-invoice"></i> Invoices
+                    </a>
+                    <a class="nav-link" href="/payments.html">
+                        <i class="fas fa-credit-card"></i> Payments
+                    </a>
+                    <a class="nav-link" href="/recurring-invoices.html">
+                        <i class="fas fa-redo"></i> Recurring Invoices
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Purchases</div>
+                    <a class="nav-link" href="/suppliers.html">
+                        <i class="fas fa-truck"></i> Suppliers
+                    </a>
+                    <a class="nav-link" href="/purchases.html">
+                        <i class="fas fa-shopping-cart"></i> Purchases
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Inventory</div>
+                    <a class="nav-link active" href="/products.html">
+                        <i class="fas fa-box"></i> Products
+                    </a>
+                    <a class="nav-link" href="/warehouses.html">
+                        <i class="fas fa-warehouse"></i> Warehouses
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Finance</div>
+                    <a class="nav-link" href="/transactions.html">
+                        <i class="fas fa-exchange-alt"></i> Transactions
+                    </a>
+                    <a class="nav-link" href="/bank-accounts.html">
+                        <i class="fas fa-university"></i> Bank Accounts
+                    </a>
+                    <a class="nav-link" href="/budgets.html">
+                        <i class="fas fa-calculator"></i> Budgets
+                    </a>
+                    <a class="nav-link" href="/assets.html">
+                        <i class="fas fa-building"></i> Fixed Assets
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Reports & Analytics</div>
+                    <a class="nav-link" href="/analytics.html">
+                        <i class="fas fa-chart-bar"></i> Analytics
+                    </a>
+                    <a class="nav-link" href="/reports.html">
+                        <i class="fas fa-file-alt"></i> Reports
+                    </a>
+                    <a class="nav-link" href="/audit-logs.html">
+                        <i class="fas fa-history"></i> Audit Logs
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Settings</div>
+                    <a class="nav-link" href="/taxes.html">
+                        <i class="fas fa-percentage"></i> Taxes
+                    </a>
+                    <a class="nav-link" href="/currencies.html">
+                        <i class="fas fa-dollar-sign"></i> Currencies
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1 id="page-title">Products</h1>
+                <div class="breadcrumb">
+                    <i class="fas fa-home"></i> <a href="/dashboard.html">Dashboard</a> / <span>Products</span>
+                </div>
+            </div>
+
+            <div id="products-page" class="page active"></div>
+        </main>
+
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-chart-line"></i> Accounting Pro</h3>
+                    <p>Comprehensive accounting and inventory management solution for modern businesses.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/dashboard.html">Dashboard</a></li>
+                        <li><a href="/customers.html">Customers</a></li>
+                        <li><a href="/products.html">Products</a></li>
+                        <li><a href="/reports.html">Reports</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#" onclick="showHelp(); return false;">Help Center</a></li>
+                        <li><a href="#" onclick="showDocumentation(); return false;">Documentation</a></li>
+                        <li><a href="#" onclick="showContact(); return false;">Contact Us</a></li>
+                        <li><a href="/audit-logs.html">Activity Log</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Accounting Pro. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/products.js"></script>
+    <script>
+        checkAuth();
+        setCurrentPageUser();
+        loadProducts();
+    </script>
+</body>
+</html>

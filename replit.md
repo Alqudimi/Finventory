@@ -16,6 +16,7 @@ This project is a production-ready, full-stack Accounting and Inventory Manageme
 - **Enhanced User Experience**: Clean navigation, responsive design, intuitive forms with modals
 - **Header & Footer (October 10, 2025)**: Added professional fixed header with search bar, notifications, and user menu. Created comprehensive footer with quick links, support info, and social media links
 - **Collapsible Sidebar (October 10, 2025)**: Implemented toggleable sidebar navigation with smooth animations, hamburger menu button, and full mobile responsiveness
+- **Multi-Page Application (October 10, 2025)**: Converted from single-page to multi-page architecture with 18 separate HTML pages, proper authentication guards on all protected routes, and server-side routing for better SEO and navigation
 
 ## System Architecture
 
@@ -43,7 +44,7 @@ The system offers a comprehensive suite of features:
 - **Enterprise Features**: Audit trails for all operations, batch import/export, and email notifications.
 
 ### System Design Choices
-The project adopts a modular architecture with a clear separation of concerns between the backend and frontend. The backend is structured with dedicated modules for models, routes, services, and utilities. The API is fully documented using Swagger/OpenAPI, providing an interactive interface with JWT security schemes and organized tags. The system is designed for scalability, featuring optimized database queries, lazy loading for large datasets, and pagination.
+The project adopts a modular architecture with a clear separation of concerns between the backend and frontend. The frontend is built as a **multi-page application** with 18 separate HTML pages for different sections (login, register, dashboard, customers, suppliers, products, invoices, payments, recurring-invoices, purchases, warehouses, transactions, bank-accounts, budgets, assets, analytics, reports, audit-logs, taxes, currencies). Each page includes client-side authentication checks via `checkAuth()` and `setCurrentPageUser()` functions, ensuring proper security. The backend is structured with dedicated modules for models, routes, services, and utilities, with FastAPI routes serving each HTML page. The API is fully documented using Swagger/OpenAPI, providing an interactive interface with JWT security schemes and organized tags. The system is designed for scalability, featuring optimized database queries, lazy loading for large datasets, and pagination.
 
 ## External Dependencies
 

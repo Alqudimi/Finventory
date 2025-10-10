@@ -1,4 +1,4 @@
-modules = ["python-3.11", "postgresql-16", "python3"]
+modules = ["python-3.11", "nodejs-20", "web"]
 [agent]
 expertMode = true
 integrations = ["python_database:1.0.0"]
@@ -44,12 +44,24 @@ localPort = 33261
 externalPort = 5000
 
 [[ports]]
+localPort = 34321
+externalPort = 6000
+
+[[ports]]
+localPort = 35541
+externalPort = 6800
+
+[[ports]]
 localPort = 35607
 externalPort = 5173
 
 [[ports]]
 localPort = 38191
 externalPort = 3002
+
+[[ports]]
+localPort = 39695
+externalPort = 8000
 
 [[ports]]
 localPort = 44345
