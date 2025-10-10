@@ -13,6 +13,18 @@ from backend.routes import (
     purchases_router,
     reports_router,
     dashboard_router,
+    payments_router,
+    taxes_router,
+    recurring_invoices_router,
+    currencies_router,
+    bank_accounts_router,
+    budgets_router,
+    assets_router,
+    warehouses_router,
+    analytics_router,
+    barcodes_router,
+    audit_logs_router,
+    batch_operations_router,
 )
 
 Base.metadata.create_all(bind=engine)
@@ -36,6 +48,18 @@ app.include_router(invoices_router)
 app.include_router(purchases_router)
 app.include_router(reports_router)
 app.include_router(dashboard_router)
+app.include_router(payments_router)
+app.include_router(taxes_router)
+app.include_router(recurring_invoices_router)
+app.include_router(currencies_router)
+app.include_router(bank_accounts_router)
+app.include_router(budgets_router)
+app.include_router(assets_router)
+app.include_router(warehouses_router)
+app.include_router(analytics_router)
+app.include_router(barcodes_router)
+app.include_router(audit_logs_router)
+app.include_router(batch_operations_router)
 
 app.mount("/static", StaticFiles(directory="frontend/static"), name="static")
 
