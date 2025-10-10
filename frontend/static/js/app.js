@@ -141,9 +141,20 @@ function toggleSidebar() {
     const mainContent = document.querySelector('.main-content');
     const footer = document.querySelector('.app-footer');
     
-    if (sidebar) sidebar.classList.toggle('collapsed');
-    if (mainContent) mainContent.classList.toggle('expanded');
-    if (footer) footer.classList.toggle('expanded');
+    if (!sidebar) return;
+    
+    // Check if we're on mobile (max-width: 768px)
+    const isMobile = window.innerWidth <= 768;
+    
+    if (isMobile) {
+        // On mobile, toggle mobile-open class
+        sidebar.classList.toggle('mobile-open');
+    } else {
+        // On desktop, toggle collapsed class
+        sidebar.classList.toggle('collapsed');
+        if (mainContent) mainContent.classList.toggle('expanded');
+        if (footer) footer.classList.toggle('expanded');
+    }
 }
 
 function toggleUserMenu() {
@@ -314,4 +325,29 @@ document.addEventListener('click', (e) => {
             modal.classList.remove('active');
         }
     }
+    
+    // Close mobile sidebar when clicking outside
+    const sidebar = document.getElementById('app-sidebar');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const isMobile = window.innerWidth <= 768;
+    
+    if (sidebar && isMobile && sidebar.classList.contains('mobile-open')) {
+        if (!sidebar.contains(e.target) && (!menuToggle || !menuToggle.contains(e.target))) {
+            sidebar.classList.remove('mobile-open');
+        }
+    }
+});
+
+// Close mobile sidebar when clicking navigation links
+document.addEventListener('DOMContentLoaded', () => {
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            const sidebar = document.getElementById('app-sidebar');
+            const isMobile = window.innerWidth <= 768;
+            if (sidebar && isMobile && sidebar.classList.contains('mobile-open')) {
+                sidebar.classList.remove('mobile-open');
+            }
+        });
+    });
 });
