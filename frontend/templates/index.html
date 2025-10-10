@@ -70,7 +70,50 @@
     </div>
 
     <div id="dashboard-page" class="dashboard" style="display: none;">
-        <aside class="sidebar">
+        <header class="app-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Accounting Pro</span>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search customers, products, invoices..." id="global-search">
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="header-btn" onclick="showNotifications()" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <div class="user-dropdown">
+                    <div class="user-info" onclick="toggleUserMenu()">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <div id="user-name" class="user-name">User</div>
+                            <div id="user-role" class="user-role">Role</div>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="user-menu" id="user-menu">
+                        <a href="#" onclick="showPage('dashboard-content'); return false;"><i class="fas fa-home"></i> Dashboard</a>
+                        <a href="#" onclick="showProfile(); return false;"><i class="fas fa-user-circle"></i> My Profile</a>
+                        <a href="#" onclick="showSettings(); return false;"><i class="fas fa-cog"></i> Settings</a>
+                        <hr>
+                        <a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <aside class="sidebar" id="app-sidebar">
             <div class="sidebar-header">
                 <h2><i class="fas fa-chart-line"></i> Accounting Pro</h2>
                 <p>Enterprise Management</p>
@@ -161,16 +204,10 @@
         </aside>
 
         <main class="main-content">
-            <div class="topbar">
+            <div class="page-header">
                 <h1 id="page-title">Dashboard</h1>
-                <div class="user-info">
-                    <div>
-                        <div id="user-name" style="font-weight: 600;">User</div>
-                        <div id="user-role" style="font-size: 12px; color: var(--text-secondary);">Role</div>
-                    </div>
-                    <button class="btn btn-danger btn-sm" onclick="logout()">
-                        <i class="fas fa-sign-out-alt"></i> Logout
-                    </button>
+                <div class="breadcrumb" id="breadcrumb">
+                    <i class="fas fa-home"></i> <span>Dashboard</span>
                 </div>
             </div>
 
@@ -328,6 +365,45 @@
             <div id="reports-page" class="page"></div>
             <div id="audit-logs-page" class="page"></div>
         </main>
+
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-chart-line"></i> Accounting Pro</h3>
+                    <p>Comprehensive accounting and inventory management solution for modern businesses.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" onclick="showPage('dashboard-content'); return false;">Dashboard</a></li>
+                        <li><a href="#" onclick="showPage('customers-page'); loadCustomers(); return false;">Customers</a></li>
+                        <li><a href="#" onclick="showPage('products-page'); loadProducts(); return false;">Products</a></li>
+                        <li><a href="#" onclick="showPage('reports-page'); return false;">Reports</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#" onclick="showHelp(); return false;">Help Center</a></li>
+                        <li><a href="#" onclick="showDocumentation(); return false;">Documentation</a></li>
+                        <li><a href="#" onclick="showContact(); return false;">Contact Us</a></li>
+                        <li><a href="#" onclick="showPage('audit-logs-page'); loadAuditLogs(); return false;">Activity Log</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Accounting Pro. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </footer>
     </div>
 
     <script src="/static/js/app.js"></script>
@@ -389,6 +465,58 @@
         });
 
         initializeAuth();
+
+        // Close user menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const userDropdown = document.querySelector('.user-dropdown');
+            const userMenu = document.getElementById('user-menu');
+            
+            if (userDropdown && userMenu && !userDropdown.contains(event.target)) {
+                userMenu.classList.remove('active');
+            }
+        });
+
+        // Global search functionality
+        setTimeout(() => {
+            const searchInput = document.getElementById('global-search');
+            if (searchInput) {
+                searchInput.addEventListener('input', function(e) {
+                    const searchTerm = e.target.value.toLowerCase();
+                    if (searchTerm.length > 2) {
+                        console.log('Searching for:', searchTerm);
+                        // Search functionality can be implemented here
+                    }
+                });
+            }
+        }, 100);
+
+        // Mobile responsive sidebar initialization
+        setTimeout(() => {
+            if (window.innerWidth <= 768) {
+                const sidebar = document.getElementById('app-sidebar');
+                const mainContent = document.querySelector('.main-content');
+                const footer = document.querySelector('.app-footer');
+                
+                if (sidebar) sidebar.classList.add('collapsed');
+                if (mainContent) mainContent.classList.add('expanded');
+                if (footer) footer.classList.add('expanded');
+            }
+        }, 100);
+
+        // Handle window resize
+        window.addEventListener('resize', function() {
+            const sidebar = document.getElementById('app-sidebar');
+            const mainContent = document.querySelector('.main-content');
+            const footer = document.querySelector('.app-footer');
+            
+            if (window.innerWidth <= 768) {
+                if (sidebar && !sidebar.classList.contains('collapsed')) {
+                    sidebar.classList.add('collapsed');
+                    if (mainContent) mainContent.classList.add('expanded');
+                    if (footer) footer.classList.add('expanded');
+                }
+            }
+        });
     </script>
 </body>
 </html>

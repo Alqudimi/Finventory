@@ -116,7 +116,47 @@ function showDashboard() {
     
     if (loginPage) loginPage.style.display = 'none';
     if (registerPage) registerPage.style.display = 'none';
-    if (dashboardPage) dashboardPage.style.display = 'block';
+    if (dashboardPage) dashboardPage.style.display = 'flex';
+}
+
+function toggleSidebar() {
+    const sidebar = document.getElementById('app-sidebar');
+    const mainContent = document.querySelector('.main-content');
+    const footer = document.querySelector('.app-footer');
+    
+    if (sidebar) sidebar.classList.toggle('collapsed');
+    if (mainContent) mainContent.classList.toggle('expanded');
+    if (footer) footer.classList.toggle('expanded');
+}
+
+function toggleUserMenu() {
+    const userMenu = document.getElementById('user-menu');
+    if (userMenu) userMenu.classList.toggle('active');
+}
+
+function showNotifications() {
+    showAlert('You have 3 pending notifications:\n• Low stock alert for 5 products\n• New invoice payment received\n• Budget threshold reached', 'info');
+}
+
+function showProfile() {
+    showAlert('Profile management coming soon!', 'info');
+}
+
+function showSettings() {
+    showPage('taxes-page');
+    if (typeof loadTaxes === 'function') loadTaxes();
+}
+
+function showHelp() {
+    showAlert('Help Center: Contact support@accountingpro.com for assistance', 'info');
+}
+
+function showDocumentation() {
+    showAlert('Documentation: Visit our online docs at docs.accountingpro.com', 'info');
+}
+
+function showContact() {
+    showAlert('Contact Us: Email support@accountingpro.com or call 1-800-ACCOUNT', 'info');
 }
 
 function showPage(pageId) {
