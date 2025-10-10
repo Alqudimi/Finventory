@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounting & Inventory Management</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div id="login-page" class="page active">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-header">
+                    <h1>Welcome Back</h1>
+                    <p>Sign in to your account</p>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                </form>
+                <div class="login-footer">
+                    <p>Test Users: admin/admin | accountant/accountant | inventory/inventory</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-page" class="page">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>AIM System</h2>
+                <p class="user-info" id="user-name"></p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#" data-page="dashboard" class="nav-link active">Dashboard</a></li>
+                <li><a href="#" data-page="products" class="nav-link">Products</a></li>
+                <li><a href="#" data-page="customers" class="nav-link">Customers</a></li>
+                <li><a href="#" data-page="suppliers" class="nav-link">Suppliers</a></li>
+                <li><a href="#" data-page="transactions" class="nav-link">Transactions</a></li>
+                <li><a href="#" data-page="invoices" class="nav-link">Invoices</a></li>
+                <li><a href="#" data-page="purchases" class="nav-link">Purchases</a></li>
+                <li><a href="#" data-page="reports" class="nav-link">Reports</a></li>
+            </ul>
+            <button class="btn btn-secondary btn-block" id="logout-btn">Logout</button>
+        </nav>
+
+        <main class="main-content">
+            <div id="dashboard-section" class="content-section active">
+                <h1>Dashboard</h1>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>Total Sales</h3>
+                        <p class="metric-value" id="total-sales">$0.00</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Total Expenses</h3>
+                        <p class="metric-value" id="total-expenses">$0.00</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Net Profit</h3>
+                        <p class="metric-value" id="total-profit">$0.00</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Stock Value</h3>
+                        <p class="metric-value" id="stock-value">$0.00</p>
+                    </div>
+                </div>
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Sales vs Expenses</h3>
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Recent Transactions</h3>
+                        <div id="recent-transactions"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="products-section" class="content-section">
+                <div class="section-header">
+                    <h1>Products</h1>
+                    <button class="btn btn-primary" onclick="showProductModal()">Add Product</button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="product-search" placeholder="Search products...">
+                </div>
+                <div class="table-container">
+                    <table id="products-table">
+                        <thead>
+                            <tr>
+                                <th>SKU</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Unit Price</th>
+                                <th>Stock Value</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="customers-section" class="content-section">
+                <div class="section-header">
+                    <h1>Customers</h1>
+                    <button class="btn btn-primary" onclick="showCustomerModal()">Add Customer</button>
+                </div>
+                <div class="table-container">
+                    <table id="customers-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Company</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="suppliers-section" class="content-section">
+                <div class="section-header">
+                    <h1>Suppliers</h1>
+                    <button class="btn btn-primary" onclick="showSupplierModal()">Add Supplier</button>
+                </div>
+                <div class="table-container">
+                    <table id="suppliers-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Company</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="transactions-section" class="content-section">
+                <div class="section-header">
+                    <h1>Transactions</h1>
+                    <button class="btn btn-primary" onclick="showTransactionModal()">Add Transaction</button>
+                </div>
+                <div class="table-container">
+                    <table id="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Category</th>
+                                <th>Amount</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="invoices-section" class="content-section">
+                <div class="section-header">
+                    <h1>Invoices</h1>
+                    <button class="btn btn-primary" onclick="showInvoiceModal()">Create Invoice</button>
+                </div>
+                <div class="table-container">
+                    <table id="invoices-table">
+                        <thead>
+                            <tr>
+                                <th>Invoice #</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="purchases-section" class="content-section">
+                <div class="section-header">
+                    <h1>Purchases</h1>
+                    <button class="btn btn-primary" onclick="showPurchaseModal()">Create Purchase</button>
+                </div>
+                <div class="table-container">
+                    <table id="purchases-table">
+                        <thead>
+                            <tr>
+                                <th>Purchase #</th>
+                                <th>Supplier</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="reports-section" class="content-section">
+                <h1>Reports & Analytics</h1>
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <h3>Sales Report</h3>
+                        <p>Export sales data to CSV</p>
+                        <button class="btn btn-primary" onclick="exportReport('sales')">Export Sales CSV</button>
+                    </div>
+                    <div class="report-card">
+                        <h3>Expense Report</h3>
+                        <p>Export expenses data to CSV</p>
+                        <button class="btn btn-primary" onclick="exportReport('expenses')">Export Expenses CSV</button>
+                    </div>
+                    <div class="report-card">
+                        <h3>Inventory Report</h3>
+                        <p>Export inventory data to CSV</p>
+                        <button class="btn btn-primary" onclick="exportReport('inventory')">Export Inventory CSV</button>
+                    </div>
+                    <div class="report-card">
+                        <h3>Profit & Loss</h3>
+                        <p>Export P&L report to PDF</p>
+                        <button class="btn btn-primary" onclick="exportReport('profit-loss')">Export P&L PDF</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <div id="loading" class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
