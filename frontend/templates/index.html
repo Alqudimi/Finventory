@@ -40,14 +40,26 @@
                 <p class="user-info" id="user-name"></p>
             </div>
             <ul class="nav-menu">
-                <li><a href="#" data-page="dashboard" class="nav-link active">Dashboard</a></li>
-                <li><a href="#" data-page="products" class="nav-link">Products</a></li>
-                <li><a href="#" data-page="customers" class="nav-link">Customers</a></li>
-                <li><a href="#" data-page="suppliers" class="nav-link">Suppliers</a></li>
-                <li><a href="#" data-page="transactions" class="nav-link">Transactions</a></li>
-                <li><a href="#" data-page="invoices" class="nav-link">Invoices</a></li>
-                <li><a href="#" data-page="purchases" class="nav-link">Purchases</a></li>
-                <li><a href="#" data-page="reports" class="nav-link">Reports</a></li>
+                <li><a href="#" data-page="dashboard" class="nav-link active">📊 Dashboard</a></li>
+                <li><a href="#" data-page="products" class="nav-link">📦 Products</a></li>
+                <li><a href="#" data-page="customers" class="nav-link">👥 Customers</a></li>
+                <li><a href="#" data-page="suppliers" class="nav-link">🏭 Suppliers</a></li>
+                <li><a href="#" data-page="transactions" class="nav-link">💰 Transactions</a></li>
+                <li><a href="#" data-page="invoices" class="nav-link">📄 Invoices</a></li>
+                <li><a href="#" data-page="purchases" class="nav-link">🛒 Purchases</a></li>
+                <li><a href="#" data-page="payments" class="nav-link">💳 Payments</a></li>
+                <li><a href="#" data-page="recurring" class="nav-link">🔄 Recurring</a></li>
+                <li><a href="#" data-page="taxes" class="nav-link">📋 Taxes</a></li>
+                <li><a href="#" data-page="currencies" class="nav-link">💱 Currencies</a></li>
+                <li><a href="#" data-page="bank-accounts" class="nav-link">🏦 Bank Accounts</a></li>
+                <li><a href="#" data-page="budgets" class="nav-link">📊 Budgets</a></li>
+                <li><a href="#" data-page="assets" class="nav-link">🏢 Fixed Assets</a></li>
+                <li><a href="#" data-page="warehouses" class="nav-link">🏬 Warehouses</a></li>
+                <li><a href="#" data-page="analytics" class="nav-link">📈 Analytics</a></li>
+                <li><a href="#" data-page="barcodes" class="nav-link">🏷️ Barcodes</a></li>
+                <li><a href="#" data-page="audit" class="nav-link">📜 Audit Logs</a></li>
+                <li><a href="#" data-page="batch" class="nav-link">📥 Import/Export</a></li>
+                <li><a href="#" data-page="reports" class="nav-link">📊 Reports</a></li>
             </ul>
             <button class="btn btn-secondary btn-block" id="logout-btn">Logout</button>
         </nav>
@@ -219,8 +231,322 @@
                 </div>
             </div>
 
+            <div id="payments-section" class="content-section">
+                <div class="section-header">
+                    <h1>💳 Payments</h1>
+                    <button class="btn btn-primary" onclick="showPaymentModal()">Record Payment</button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="payment-search" placeholder="Search payments..." onkeyup="paymentDataManager.search(this.value); renderPaymentsTable();">
+                </div>
+                <div class="table-container">
+                    <table id="payments-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Invoice/Purchase #</th>
+                                <th>Amount</th>
+                                <th>Method</th>
+                                <th>Status</th>
+                                <th>Reference</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="recurring-section" class="content-section">
+                <div class="section-header">
+                    <h1>🔄 Recurring Invoices</h1>
+                    <button class="btn btn-primary" onclick="showRecurringModal()">Create Recurring Invoice</button>
+                </div>
+                <div class="table-container">
+                    <table id="recurring-table">
+                        <thead>
+                            <tr>
+                                <th>Template #</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Frequency</th>
+                                <th>Next Invoice</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="taxes-section" class="content-section">
+                <div class="section-header">
+                    <h1>📋 Tax Rates</h1>
+                    <button class="btn btn-primary" onclick="showTaxModal()">Add Tax Rate</button>
+                </div>
+                <div class="table-container">
+                    <table id="taxes-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Name</th>
+                                <th>Rate (%)</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="currencies-section" class="content-section">
+                <div class="section-header">
+                    <h1>💱 Currencies</h1>
+                    <button class="btn btn-primary" onclick="showCurrencyModal()">Add Currency</button>
+                </div>
+                <div class="table-container">
+                    <table id="currencies-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Name</th>
+                                <th>Symbol</th>
+                                <th>Exchange Rate</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="bank-accounts-section" class="content-section">
+                <div class="section-header">
+                    <h1>🏦 Bank Accounts</h1>
+                    <button class="btn btn-primary" onclick="showBankAccountModal()">Add Bank Account</button>
+                </div>
+                <div class="table-container">
+                    <table id="bank-accounts-table">
+                        <thead>
+                            <tr>
+                                <th>Account Name</th>
+                                <th>Account Number</th>
+                                <th>Bank Name</th>
+                                <th>Type</th>
+                                <th>Balance</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="budgets-section" class="content-section">
+                <div class="section-header">
+                    <h1>📊 Budgets</h1>
+                    <button class="btn btn-primary" onclick="showBudgetModal()">Create Budget</button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="budget-search" placeholder="Search budgets..." onkeyup="budgetDataManager.search(this.value); renderBudgetsTable();">
+                </div>
+                <div class="table-container">
+                    <table id="budgets-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Period</th>
+                                <th>Allocated</th>
+                                <th>Spent</th>
+                                <th>Remaining</th>
+                                <th>Progress</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="assets-section" class="content-section">
+                <div class="section-header">
+                    <h1>🏢 Fixed Assets</h1>
+                    <button class="btn btn-primary" onclick="showAssetModal()">Add Asset</button>
+                </div>
+                <div class="table-container">
+                    <table id="assets-table">
+                        <thead>
+                            <tr>
+                                <th>Asset Tag</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Purchase Price</th>
+                                <th>Current Value</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="warehouses-section" class="content-section">
+                <div class="section-header">
+                    <h1>🏬 Warehouses</h1>
+                    <button class="btn btn-primary" onclick="showWarehouseModal()">Add Warehouse</button>
+                </div>
+                <div class="table-container">
+                    <table id="warehouses-table">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Name</th>
+                                <th>Location</th>
+                                <th>Capacity</th>
+                                <th>Manager</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="analytics-section" class="content-section">
+                <h1>📈 Advanced Analytics</h1>
+                <div class="analytics-grid">
+                    <div class="chart-card">
+                        <h3>Sales Trend (12 Months)</h3>
+                        <canvas id="salesTrendChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Expense Trend (12 Months)</h3>
+                        <canvas id="expenseTrendChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Sales by Category</h3>
+                        <canvas id="salesCategoryChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Top Products by Revenue</h3>
+                        <canvas id="topProductsChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Profit Margin Analysis</h3>
+                        <div id="profitMarginData"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Sales Forecast</h3>
+                        <div id="salesForecastData"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="barcodes-section" class="content-section">
+                <h1>🏷️ Barcode & QR Code Generator</h1>
+                <div class="barcode-grid">
+                    <div class="barcode-card">
+                        <h3>Product QR Code</h3>
+                        <select id="product-qr-select" class="form-control">
+                            <option value="">Select Product</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="generateProductQR()">Generate QR</button>
+                        <div id="product-qr-display" class="qr-display"></div>
+                    </div>
+                    <div class="barcode-card">
+                        <h3>Product Barcode</h3>
+                        <select id="product-barcode-select" class="form-control">
+                            <option value="">Select Product</option>
+                        </select>
+                        <select id="barcode-type" class="form-control">
+                            <option value="code128">Code 128</option>
+                            <option value="ean13">EAN-13</option>
+                            <option value="upca">UPC-A</option>
+                        </select>
+                        <button class="btn btn-primary" onclick="generateProductBarcode()">Generate Barcode</button>
+                        <div id="product-barcode-display" class="qr-display"></div>
+                    </div>
+                    <div class="barcode-card">
+                        <h3>Custom QR Code</h3>
+                        <textarea id="custom-qr-data" class="form-control" placeholder="Enter data for QR code"></textarea>
+                        <button class="btn btn-primary" onclick="generateCustomQR()">Generate Custom QR</button>
+                        <div id="custom-qr-display" class="qr-display"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="audit-section" class="content-section">
+                <h1>📜 Audit Logs</h1>
+                <div class="filter-bar">
+                    <select id="audit-action-filter" class="form-control">
+                        <option value="">All Actions</option>
+                        <option value="CREATE">Create</option>
+                        <option value="UPDATE">Update</option>
+                        <option value="DELETE">Delete</option>
+                        <option value="LOGIN">Login</option>
+                    </select>
+                    <select id="audit-entity-filter" class="form-control">
+                        <option value="">All Entities</option>
+                        <option value="product">Product</option>
+                        <option value="invoice">Invoice</option>
+                        <option value="customer">Customer</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="filterAuditLogs()">Filter</button>
+                </div>
+                <div class="table-container">
+                    <table id="audit-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>User</th>
+                                <th>Action</th>
+                                <th>Entity Type</th>
+                                <th>Entity ID</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="batch-section" class="content-section">
+                <h1>📥 Batch Import/Export</h1>
+                <div class="batch-grid">
+                    <div class="batch-card">
+                        <h3>Import Products</h3>
+                        <p>Upload CSV file to import products in bulk</p>
+                        <input type="file" id="import-products-file" accept=".csv" class="file-input">
+                        <button class="btn btn-primary" onclick="importProducts()">Import Products</button>
+                    </div>
+                    <div class="batch-card">
+                        <h3>Import Customers</h3>
+                        <p>Upload CSV file to import customers in bulk</p>
+                        <input type="file" id="import-customers-file" accept=".csv" class="file-input">
+                        <button class="btn btn-primary" onclick="importCustomers()">Import Customers</button>
+                    </div>
+                    <div class="batch-card">
+                        <h3>Import Suppliers</h3>
+                        <p>Upload CSV file to import suppliers in bulk</p>
+                        <input type="file" id="import-suppliers-file" accept=".csv" class="file-input">
+                        <button class="btn btn-primary" onclick="importSuppliers()">Import Suppliers</button>
+                    </div>
+                    <div class="batch-card">
+                        <h3>Bulk Price Update</h3>
+                        <p>Update prices for multiple products</p>
+                        <input type="number" id="price-percentage" placeholder="Percentage (%)" class="form-control">
+                        <button class="btn btn-primary" onclick="bulkUpdatePrices()">Update Prices</button>
+                    </div>
+                </div>
+            </div>
+
             <div id="reports-section" class="content-section">
-                <h1>Reports & Analytics</h1>
+                <h1>📊 Reports & Analytics</h1>
                 <div class="reports-grid">
                     <div class="report-card">
                         <h3>Sales Report</h3>

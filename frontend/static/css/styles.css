@@ -164,10 +164,11 @@ body {
     width: 260px;
     height: 100vh;
     background: var(--card-bg);
-    padding: 30px 0;
+    padding: 20px 0;
     border-right: 1px solid var(--border);
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
 }
 
 .sidebar-header {
@@ -562,4 +563,286 @@ tbody tr:hover {
 
 .transaction-item.expense {
     border-left-color: var(--coral);
+}
+
+/* Analytics Grid */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.chart-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+}
+
+.chart-card h3 {
+    margin-bottom: 15px;
+    color: var(--teal);
+}
+
+/* Barcode/QR Grid */
+.barcode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.barcode-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+}
+
+.barcode-card h3 {
+    margin-bottom: 15px;
+    color: var(--indigo);
+}
+
+.barcode-card .form-control {
+    margin-bottom: 10px;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--dark-bg);
+    color: var(--text-primary);
+}
+
+.qr-display {
+    margin-top: 20px;
+    text-align: center;
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.qr-display img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+/* Batch Operations */
+.batch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.batch-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    text-align: center;
+}
+
+.batch-card h3 {
+    margin-bottom: 10px;
+    color: var(--gold);
+}
+
+.batch-card p {
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+.file-input {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 15px 0;
+    border: 2px dashed var(--border);
+    border-radius: 8px;
+    background: var(--dark-bg);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.file-input:hover {
+    border-color: var(--teal);
+}
+
+/* Filter Bar */
+.filter-bar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: var(--card-bg);
+    border-radius: 10px;
+}
+
+.filter-bar .form-control {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--dark-bg);
+    color: var(--text-primary);
+}
+
+/* Progress Bar for Budgets */
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: var(--dark-bg);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(135deg, var(--teal), var(--indigo));
+    transition: width 0.3s;
+}
+
+.progress-fill.warning {
+    background: linear-gradient(135deg, var(--gold), var(--coral));
+}
+
+.progress-fill.danger {
+    background: var(--coral);
+}
+
+/* Badge for Status */
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge.badge-success {
+    background: rgba(20, 184, 166, 0.2);
+    color: var(--teal);
+}
+
+.badge.badge-warning {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--gold);
+}
+
+.badge.badge-danger {
+    background: rgba(251, 113, 133, 0.2);
+    color: var(--coral);
+}
+
+.badge.badge-info {
+    background: rgba(99, 102, 241, 0.2);
+    color: var(--indigo);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 80px;
+    }
+    
+    .sidebar-header h2 {
+        font-size: 16px;
+    }
+    
+    .sidebar-header p {
+        display: none;
+    }
+    
+    .nav-menu a {
+        font-size: 24px;
+        text-align: center;
+    }
+    
+    .main-content {
+        margin-left: 80px;
+    }
+    
+    .metrics-grid,
+    .analytics-grid,
+    .barcode-grid,
+    .batch-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Loading States */
+.skeleton {
+    background: linear-gradient(90deg, var(--card-bg) 25%, var(--border) 50%, var(--card-bg) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s infinite;
+}
+
+@keyframes skeleton-loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Toast Notifications */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    background: var(--card-bg);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+    animation: slideInRight 0.3s ease-out;
+}
+
+.toast.success {
+    border-left: 4px solid var(--teal);
+}
+
+.toast.error {
+    border-left: 4px solid var(--coral);
+}
+
+.toast.info {
+    border-left: 4px solid var(--indigo);
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Enhanced Table Styles */
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--card-bg);
+    z-index: 10;
+}
+
+table tbody tr {
+    transition: all 0.2s;
+}
+
+table tbody tr:hover {
+    background: rgba(99, 102, 241, 0.05);
+    transform: translateX(5px);
 }
