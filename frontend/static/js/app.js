@@ -121,6 +121,7 @@ const auditDataManager = new DataTableManager();
 
 let token = localStorage.getItem('token');
 let currentUser = null;
+let dashboardChart = null;
 
 document.addEventListener('DOMContentLoaded', () => {
     if (token) {
@@ -232,6 +233,45 @@ function switchSection(section) {
         case 'purchases':
             loadPurchases();
             break;
+        case 'payments':
+            loadPayments();
+            break;
+        case 'recurring':
+            loadRecurringInvoices();
+            break;
+        case 'taxes':
+            loadTaxRates();
+            break;
+        case 'currencies':
+            loadCurrencies();
+            break;
+        case 'bank-accounts':
+            loadBankAccounts();
+            break;
+        case 'budgets':
+            loadBudgets();
+            break;
+        case 'assets':
+            loadAssets();
+            break;
+        case 'warehouses':
+            loadWarehouses();
+            break;
+        case 'analytics':
+            loadAnalytics();
+            break;
+        case 'barcodes':
+            loadBarcodesPage();
+            break;
+        case 'audit':
+            loadAuditLogs();
+            break;
+        case 'batch':
+            loadBatchPage();
+            break;
+        case 'reports':
+            showToast('Reports section - Export capabilities available', 'info');
+            break;
     }
 }
 
@@ -272,8 +312,14 @@ async function loadDashboard() {
 }
 
 function renderSalesChart(data) {
-    const ctx = document.getElementById('salesChart').getContext('2d');
-    new Chart(ctx, {
+    const ctx = document.getElementById('salesChart');
+    if (!ctx) return;
+    
+    if (dashboardChart) {
+        dashboardChart.destroy();
+    }
+    
+    dashboardChart = new Chart(ctx.getContext('2d'), {
         type: 'bar',
         data: {
             labels: ['Sales', 'Expenses', 'Profit'],
@@ -799,52 +845,6 @@ function showToast(message, type = 'info') {
         setTimeout(() => toast.remove(), 300);
     }, 3000);
 }
-
-// Update switchSection to handle all new pages
-const originalSwitchSection = switchSection;
-switchSection = function(section) {
-    originalSwitchSection(section);
-    
-    // Load data for new sections
-    switch(section) {
-        case 'payments':
-            loadPayments();
-            break;
-        case 'recurring':
-            loadRecurringInvoices();
-            break;
-        case 'taxes':
-            loadTaxRates();
-            break;
-        case 'currencies':
-            loadCurrencies();
-            break;
-        case 'bank-accounts':
-            loadBankAccounts();
-            break;
-        case 'budgets':
-            loadBudgets();
-            break;
-        case 'assets':
-            loadAssets();
-            break;
-        case 'warehouses':
-            loadWarehouses();
-            break;
-        case 'analytics':
-            loadAnalytics();
-            break;
-        case 'barcodes':
-            loadBarcodesPage();
-            break;
-        case 'audit':
-            loadAuditLogs();
-            break;
-        case 'batch':
-            loadBatchPage();
-            break;
-    }
-};
 
 // Payments Management
 async function loadPayments() {

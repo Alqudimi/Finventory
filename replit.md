@@ -27,6 +27,7 @@ A production-ready, full-stack Accounting and Inventory Management System built 
 - ✅ **ENHANCED NAVIGATION** - Added emoji icons and organized menu with 20+ modules
 - ✅ **ADVANCED ANALYTICS** - Multiple chart types for sales trends, forecasting, and insights
 - ✅ **COMPLETE FEATURE SET** - All backend enterprise features now accessible from UI
+- ✅ **API DOCUMENTATION** - Swagger/OpenAPI with JWT security scheme, organized tags, and comprehensive metadata
 
 ### Major Enhancements - Enterprise Features Added
 - ✅ **Payment Tracking**: Multi-payment method support with detailed tracking
@@ -186,6 +187,27 @@ frontend/
 - **purchases** - Purchase orders with line items
 - **invoice_items** - Invoice line items
 - **purchase_items** - Purchase line items
+
+## API Documentation
+
+### Swagger/OpenAPI
+The API is fully documented with interactive Swagger UI available at:
+- **Interactive Documentation**: `/docs` - Full Swagger UI with "Try it out" functionality
+- **Alternative View**: `/redoc` - Clean, alternative documentation view
+- **OpenAPI Schema**: `/openapi.json` - Raw OpenAPI 3.1 specification
+
+**Features:**
+- ✅ Comprehensive metadata (title, version, contact, license info)
+- ✅ Organized endpoint tags for easy navigation (20+ categories)
+- ✅ JWT Bearer authentication scheme with "Authorize" button
+- ✅ Response models defined for type safety
+- ✅ Security requirements applied to protected endpoints
+
+**Future Enhancements:**
+- Per-endpoint summaries and detailed descriptions
+- Request/response examples for all endpoints
+- Error response documentation (400, 401, 404, etc.)
+- Shared component schemas for consistency
 
 ## API Endpoints
 
