@@ -1,0 +1,63 @@
+# Finventory - Docker Compose (Development)
+# Developer: Abdulaziz Alqudimi
+# Company: Alqudimi Technology
+
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: finventory_db
+    environment:
+      POSTGRES_DB: finventory
+      POSTGRES_USER: finventory_user
+      POSTGRES_PASSWORD: finventory_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finventory_user -d finventory"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - finventory_network
+
+  # Finventory Application
+  app:
+    build: .
+    container_name: finventory_app
+    entrypoint: ["/bin/bash", "/app/scripts/entrypoint.sh"]
+    command: ["python", "run.py"]
+    environment:
+      DATABASE_URL: postgresql://finventory_user:finventory_pass@db:5432/finventory
+      SESSION_SECRET: change-this-secret-key-in-production
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      SMTP_HOST: ${SMTP_HOST:-smtp.gmail.com}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      FROM_EMAIL: ${FROM_EMAIL:-noreply@finventory.com}
+      FROM_NAME: ${FROM_NAME:-Finventory}
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app/backend
+      - ./frontend:/app/frontend
+      - ./tests:/app/tests
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - finventory_network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  finventory_network:
+    driver: bridge

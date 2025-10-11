@@ -1,0 +1,26 @@
+# Docker specific gitignore entries
+# Add these to your main .gitignore file
+
+# Environment files
+.env
+.env.docker
+.env.local
+.env.*.local
+
+# Docker volumes
+postgres_data/
+postgres_data_prod/
+
+# Nginx
+nginx/ssl/
+nginx/certbot/
+nginx/logs/
+
+# Backups
+backups/
+*.sql
+*.sql.gz
+
+# Logs
+logs/
+*.log

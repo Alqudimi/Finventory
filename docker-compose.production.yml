@@ -1,0 +1,85 @@
+# Finventory - Docker Compose (Production)
+# Developer: Abdulaziz Alqudimi
+# Company: Alqudimi Technology
+
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: finventory_db_prod
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-finventory}
+      POSTGRES_USER: ${POSTGRES_USER:-finventory_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data_prod:/var/lib/postgresql/data
+      - ./backups:/backups
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-finventory_user} -d ${POSTGRES_DB:-finventory}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - finventory_network
+    restart: always
+
+  # Finventory Application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.production
+    container_name: finventory_app_prod
+    entrypoint: ["/bin/bash", "/app/scripts/entrypoint.sh"]
+    command: ["gunicorn", "-w", "4", "-k", "uvicorn.workers.UvicornWorker", "backend.main:app", "--bind", "0.0.0.0:5000", "--access-logfile", "-", "--error-logfile", "-"]
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-finventory_user}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-finventory}
+      SESSION_SECRET: ${SESSION_SECRET}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+      SMTP_HOST: ${SMTP_HOST:-smtp.gmail.com}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      FROM_EMAIL: ${FROM_EMAIL:-noreply@finventory.com}
+      FROM_NAME: ${FROM_NAME:-Finventory}
+      WORKERS: ${WORKERS:-4}
+    expose:
+      - "5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - finventory_network
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: finventory_nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - ./frontend/static:/usr/share/nginx/html/static:ro
+    depends_on:
+      - app
+    networks:
+      - finventory_network
+    restart: always
+
+volumes:
+  postgres_data_prod:
+    driver: local
+
+networks:
+  finventory_network:
+    driver: bridge
