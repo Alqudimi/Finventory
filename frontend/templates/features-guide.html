@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features Overview - Finventory</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="app-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Finventory</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-dropdown">
+                    <div class="user-info" onclick="toggleUserMenu()">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <div id="user-name" class="user-name">User</div>
+                            <div id="user-role" class="user-role">Role</div>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="user-menu" id="user-menu">
+                        <a href="/dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                        <a href="/help-center.html"><i class="fas fa-question-circle"></i> Help Center</a>
+                        <a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <aside class="sidebar" id="app-sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-star"></i> Features</h2>
+                <p>What Finventory can do</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Features</div>
+                    <a class="nav-link" href="#core-features"><i class="fas fa-cube"></i> Core Features</a>
+                    <a class="nav-link" href="#ai"><i class="fas fa-brain"></i> AI Features</a>
+                    <a class="nav-link" href="#automation"><i class="fas fa-robot"></i> Automation</a>
+                    <a class="nav-link" href="#security"><i class="fas fa-shield-alt"></i> Security</a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Navigation</div>
+                    <a class="nav-link" href="/help-center.html">
+                        <i class="fas fa-arrow-left"></i> Back to Help
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Features Overview</h1>
+                <div class="breadcrumb">
+                    <i class="fas fa-star"></i> <span>Help</span> / <span>Features</span>
+                </div>
+            </div>
+
+            <div class="guide-content">
+                <section class="guide-section" id="core-features">
+                    <h2><i class="fas fa-cube"></i> Core Features</h2>
+                    <div class="guide-text">
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <i class="fas fa-file-invoice"></i>
+                                <h3>Invoicing</h3>
+                                <p>Create professional invoices, track payments, and manage billing cycles with ease</p>
+                            </div>
+
+                            <div class="feature-card">
+                                <i class="fas fa-box"></i>
+                                <h3>Inventory Management</h3>
+                                <p>Track stock levels, manage warehouses, and get low stock alerts automatically</p>
+                            </div>
+
+                            <div class="feature-card">
+                                <i class="fas fa-users"></i>
+                                <h3>Customer Management</h3>
+                                <p>Maintain customer database, track interactions, and view purchase history</p>
+                            </div>
+
+                            <div class="feature-card">
+                                <i class="fas fa-truck"></i>
+                                <h3>Supplier Management</h3>
+                                <p>Manage supplier relationships, track purchases, and monitor payment terms</p>
+                            </div>
+
+                            <div class="feature-card">
+                                <i class="fas fa-chart-bar"></i>
+                                <h3>Financial Reports</h3>
+                                <p>Generate P&L, balance sheets, cash flow, and custom financial reports</p>
+                            </div>
+
+                            <div class="feature-card">
+                                <i class="fas fa-exchange-alt"></i>
+                                <h3>Transaction Tracking</h3>
+                                <p>Record all financial transactions with full audit trail and categorization</p>
+                            </div>
+
+                            <div class="feature-card">
+                                <i class="fas fa-dollar-sign"></i>
+                                <h3>Multi-Currency</h3>
+                                <p>Support for multiple currencies with automatic exchange rate updates</p>
+                            </div>
+
+                            <div class="feature-card">
+                                <i class="fas fa-percentage"></i>
+                                <h3>Tax Management</h3>
+                                <p>Configure tax rates, automatic tax calculation, and tax reporting</p>
+                            </div>
+
+                            <div class="feature-card">
+                                <i class="fas fa-warehouse"></i>
+                                <h3>Multi-Warehouse</h3>
+                                <p>Manage inventory across multiple locations with stock transfers</p>
+                            </div>
+
+                            <div class="feature-card">
+                                <i class="fas fa-barcode"></i>
+                                <h3>Barcode Support</h3>
+                                <p>Generate and scan barcodes for efficient inventory management</p>
+                            </div>
+
+                            <div class="feature-card">
+                                <i class="fas fa-redo"></i>
+                                <h3>Recurring Invoices</h3>
+                                <p>Automate subscription billing with customizable recurring invoice schedules</p>
+                            </div>
+
+                            <div class="feature-card">
+                                <i class="fas fa-calculator"></i>
+                                <h3>Budget Management</h3>
+                                <p>Set budgets, track spending, and receive alerts when approaching limits</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="ai">
+                    <h2><i class="fas fa-brain"></i> AI-Powered Features</h2>
+                    <div class="guide-text">
+                        <p>Finventory includes advanced AI capabilities to help you make smarter business decisions:</p>
+
+                        <h3>AI Assistant</h3>
+                        <p>Your intelligent business companion that can:</p>
+                        <ul>
+                            <li>Answer questions about your business data</li>
+                            <li>Provide insights and recommendations</li>
+                            <li>Help you navigate the system</li>
+                            <li>Generate reports on demand</li>
+                        </ul>
+
+                        <h3>AI Insights</h3>
+                        <p>Automated analysis that delivers:</p>
+                        <ul>
+                            <li>Sales trend predictions</li>
+                            <li>Customer behavior analysis</li>
+                            <li>Inventory optimization suggestions</li>
+                            <li>Cash flow forecasting</li>
+                            <li>Anomaly detection in transactions</li>
+                        </ul>
+
+                        <h3>Smart Suggestions</h3>
+                        <ul>
+                            <li>Recommended reorder quantities based on sales patterns</li>
+                            <li>Optimal pricing suggestions</li>
+                            <li>Customer segmentation for targeted marketing</li>
+                            <li>Product bundling recommendations</li>
+                        </ul>
+
+                        <div class="guide-tip">
+                            <i class="fas fa-magic"></i>
+                            <div>
+                                <strong>Access AI Features:</strong> Click the AI Assistant icon in the navigation menu or use the shortcut <code>Ctrl + Shift + A</code>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="automation">
+                    <h2><i class="fas fa-robot"></i> Automation Features</h2>
+                    <div class="guide-text">
+                        <h3>Automated Workflows</h3>
+                        <ul>
+                            <li><strong>Invoice Automation</strong> - Schedule and send invoices automatically</li>
+                            <li><strong>Payment Reminders</strong> - Automatic notifications for overdue invoices</li>
+                            <li><strong>Stock Alerts</strong> - Email notifications for low stock items</li>
+                            <li><strong>Report Scheduling</strong> - Receive reports automatically via email</li>
+                        </ul>
+
+                        <h3>Automatic Updates</h3>
+                        <ul>
+                            <li>Inventory levels update when sales or purchases are recorded</li>
+                            <li>Customer balances update with invoices and payments</li>
+                            <li>Exchange rates refresh daily for multi-currency transactions</li>
+                            <li>Financial reports reflect real-time data</li>
+                        </ul>
+
+                        <h3>Batch Operations</h3>
+                        <p>Process multiple records at once:</p>
+                        <ul>
+                            <li>Bulk import customers, products, or transactions</li>
+                            <li>Mass update pricing or stock levels</li>
+                            <li>Generate multiple invoices simultaneously</li>
+                            <li>Export data in various formats (CSV, Excel, PDF)</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="security">
+                    <h2><i class="fas fa-shield-alt"></i> Security & Compliance</h2>
+                    <div class="guide-text">
+                        <h3>Role-Based Access Control</h3>
+                        <p>Three user roles with specific permissions:</p>
+                        <ul>
+                            <li><strong>Admin</strong> - Full system access and configuration</li>
+                            <li><strong>Accountant</strong> - Financial management and reporting</li>
+                            <li><strong>Inventory Manager</strong> - Stock and warehouse management</li>
+                        </ul>
+
+                        <h3>Audit Trail</h3>
+                        <p>Complete activity logging:</p>
+                        <ul>
+                            <li>Track all user actions with timestamps</li>
+                            <li>Monitor data changes and who made them</li>
+                            <li>Export audit logs for compliance</li>
+                            <li>Filter by user, date, or action type</li>
+                        </ul>
+
+                        <h3>Data Security</h3>
+                        <ul>
+                            <li>Encrypted data transmission (HTTPS)</li>
+                            <li>Secure password storage with hashing</li>
+                            <li>Session management and timeout</li>
+                            <li>Regular security updates</li>
+                        </ul>
+
+                        <h3>Backup & Recovery</h3>
+                        <ul>
+                            <li>Automatic daily backups</li>
+                            <li>Point-in-time recovery</li>
+                            <li>Data export for offline backup</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <div class="guide-navigation">
+                    <a href="/user-guide.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> User Guide
+                    </a>
+                    <a href="/faq.html" class="btn btn-primary">
+                        FAQ <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        checkAuth();
+        setCurrentPageUser();
+    </script>
+</body>
+</html>

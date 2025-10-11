@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Common Issues - Finventory</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="app-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Finventory</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-dropdown">
+                    <div class="user-info" onclick="toggleUserMenu()">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <div id="user-name" class="user-name">User</div>
+                            <div id="user-role" class="user-role">Role</div>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="user-menu" id="user-menu">
+                        <a href="/dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                        <a href="/help-center.html"><i class="fas fa-question-circle"></i> Help Center</a>
+                        <a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <aside class="sidebar" id="app-sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-exclamation-triangle"></i> Common Issues</h2>
+                <p>Quick solutions</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Quick Fixes</div>
+                    <a class="nav-link" href="#error-messages"><i class="fas fa-bug"></i> Error Messages</a>
+                    <a class="nav-link" href="#workflow-issues"><i class="fas fa-tasks"></i> Workflow Issues</a>
+                    <a class="nav-link" href="#calculation-errors"><i class="fas fa-calculator"></i> Calculations</a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Navigation</div>
+                    <a class="nav-link" href="/help-center.html">
+                        <i class="fas fa-arrow-left"></i> Back to Help
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Common Issues & Solutions</h1>
+                <div class="breadcrumb">
+                    <i class="fas fa-exclamation-triangle"></i> <span>Help</span> / <span>Common Issues</span>
+                </div>
+            </div>
+
+            <div class="guide-content">
+                <section class="guide-section" id="error-messages">
+                    <h2><i class="fas fa-bug"></i> Common Error Messages</h2>
+                    <div class="guide-text">
+                        <div class="error-solution">
+                            <div class="error-code">
+                                <i class="fas fa-times-circle"></i>
+                                <span>"Validation Error: Required field missing"</span>
+                            </div>
+                            <div class="solution">
+                                <h4>What it means:</h4>
+                                <p>You haven't filled in all required fields in the form.</p>
+                                <h4>How to fix:</h4>
+                                <ul>
+                                    <li>Look for fields marked with a red asterisk (*)</li>
+                                    <li>Scroll through the form to ensure all required fields are filled</li>
+                                    <li>Check for highlighted fields in red</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="error-solution">
+                            <div class="error-code">
+                                <i class="fas fa-times-circle"></i>
+                                <span>"Permission Denied"</span>
+                            </div>
+                            <div class="solution">
+                                <h4>What it means:</h4>
+                                <p>Your user role doesn't have access to this feature.</p>
+                                <h4>How to fix:</h4>
+                                <ul>
+                                    <li>Contact your administrator to request additional permissions</li>
+                                    <li>Verify you're using the correct user account</li>
+                                    <li>Check if your session has expired and re-login</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="error-solution">
+                            <div class="error-code">
+                                <i class="fas fa-times-circle"></i>
+                                <span>"Insufficient Stock"</span>
+                            </div>
+                            <div class="solution">
+                                <h4>What it means:</h4>
+                                <p>You're trying to sell more items than available in stock.</p>
+                                <h4>How to fix:</h4>
+                                <ul>
+                                    <li>Check current stock level for the product</li>
+                                    <li>Reduce the quantity on the invoice</li>
+                                    <li>Record a purchase to add more stock first</li>
+                                    <li>Check if stock is in a different warehouse</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="error-solution">
+                            <div class="error-code">
+                                <i class="fas fa-times-circle"></i>
+                                <span>"Duplicate Entry"</span>
+                            </div>
+                            <div class="solution">
+                                <h4>What it means:</h4>
+                                <p>The record you're trying to create already exists (e.g., SKU, email).</p>
+                                <h4>How to fix:</h4>
+                                <ul>
+                                    <li>Use a different SKU or identifier</li>
+                                    <li>Search for the existing record and edit it instead</li>
+                                    <li>Check for typos in unique fields</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="error-solution">
+                            <div class="error-code">
+                                <i class="fas fa-times-circle"></i>
+                                <span>"Network Error" or "Connection Lost"</span>
+                            </div>
+                            <div class="solution">
+                                <h4>What it means:</h4>
+                                <p>Your browser can't reach the server.</p>
+                                <h4>How to fix:</h4>
+                                <ul>
+                                    <li>Check your internet connection</li>
+                                    <li>Refresh the page after connection is restored</li>
+                                    <li>Check if the server is under maintenance</li>
+                                    <li>Try accessing from a different network</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="workflow-issues">
+                    <h2><i class="fas fa-tasks"></i> Common Workflow Issues</h2>
+                    <div class="guide-text">
+                        <div class="workflow-issue">
+                            <h3>Issue: Can't find a customer/product in dropdown</h3>
+                            <div class="solution">
+                                <h4>Possible causes & solutions:</h4>
+                                <ul>
+                                    <li><strong>Not created yet</strong> - Add the customer/product first</li>
+                                    <li><strong>Inactive status</strong> - Check if it was deactivated</li>
+                                    <li><strong>Different spelling</strong> - Try searching with partial name</li>
+                                    <li><strong>Too many results</strong> - Type more characters to narrow down</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="workflow-issue">
+                            <h3>Issue: Invoice total doesn't match expected amount</h3>
+                            <div class="solution">
+                                <h4>Check these items:</h4>
+                                <ul>
+                                    <li><strong>Tax calculation</strong> - Verify correct tax rate is applied</li>
+                                    <li><strong>Discounts</strong> - Check if discount was applied</li>
+                                    <li><strong>Currency</strong> - Ensure correct currency is selected</li>
+                                    <li><strong>Line items</strong> - Verify quantities and unit prices</li>
+                                    <li><strong>Rounding</strong> - Small differences may be due to rounding</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="workflow-issue">
+                            <h3>Issue: Report shows no data</h3>
+                            <div class="solution">
+                                <h4>Common reasons:</h4>
+                                <ul>
+                                    <li><strong>Date range</strong> - Expand the date range</li>
+                                    <li><strong>Filters</strong> - Remove or adjust active filters</li>
+                                    <li><strong>No data exists</strong> - Verify transactions exist for the period</li>
+                                    <li><strong>Permissions</strong> - You may only see data you have access to</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="workflow-issue">
+                            <h3>Issue: Can't delete a record</h3>
+                            <div class="solution">
+                                <h4>Why this happens:</h4>
+                                <p>Records can't be deleted if they're referenced by other records (to maintain data integrity).</p>
+                                <h4>Solutions:</h4>
+                                <ul>
+                                    <li><strong>Deactivate instead</strong> - Mark as inactive to hide from lists</li>
+                                    <li><strong>Remove dependencies</strong> - Delete or modify related records first</li>
+                                    <li><strong>Contact admin</strong> - They may have special deletion privileges</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="calculation-errors">
+                    <h2><i class="fas fa-calculator"></i> Calculation & Number Issues</h2>
+                    <div class="guide-text">
+                        <div class="calc-issue">
+                            <h3>Issue: Wrong tax amount calculated</h3>
+                            <div class="solution">
+                                <h4>Steps to verify:</h4>
+                                <ol>
+                                    <li>Check the tax rate in Settings → Taxes</li>
+                                    <li>Verify customer's tax settings (some may be tax-exempt)</li>
+                                    <li>Ensure correct tax is assigned to the product</li>
+                                    <li>Check if tax is inclusive or exclusive</li>
+                                    <li>Verify calculation: Amount × Tax Rate = Tax Amount</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="calc-issue">
+                            <h3>Issue: Inventory value doesn't match physical count</h3>
+                            <div class="solution">
+                                <h4>Investigation steps:</h4>
+                                <ol>
+                                    <li>Run Inventory Report for detailed breakdown</li>
+                                    <li>Check audit log for recent stock adjustments</li>
+                                    <li>Verify all purchases and sales are recorded</li>
+                                    <li>Look for pending transactions not yet processed</li>
+                                    <li>Perform physical stock count and adjust as needed</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="calc-issue">
+                            <h3>Issue: Balance sheet doesn't balance</h3>
+                            <div class="solution">
+                                <h4>Common causes:</h4>
+                                <ul>
+                                    <li><strong>Unrecorded transactions</strong> - Ensure all transactions are entered</li>
+                                    <li><strong>Wrong date range</strong> - Use full fiscal period</li>
+                                    <li><strong>Exchange rate</strong> - Multi-currency transactions may need adjustment</li>
+                                    <li><strong>Pending items</strong> - Check for draft or unposted transactions</li>
+                                </ul>
+                                <p><strong>If issue persists:</strong> Export transaction list and contact support</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="quick-tips">
+                    <h3><i class="fas fa-lightbulb"></i> Quick Prevention Tips</h3>
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <i class="fas fa-check-circle"></i>
+                            <h4>Regular Backups</h4>
+                            <p>Export your data regularly as backup</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-check-circle"></i>
+                            <h4>Browser Updates</h4>
+                            <p>Keep your browser up to date</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-check-circle"></i>
+                            <h4>Double Check</h4>
+                            <p>Review entries before saving</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-check-circle"></i>
+                            <h4>Use Audit Log</h4>
+                            <p>Track changes to identify issues</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="support-contact">
+                    <h3><i class="fas fa-headset"></i> Still Having Issues?</h3>
+                    <p>If you've tried these solutions and still experiencing problems, please contact our support team:</p>
+                    <div class="contact-methods">
+                        <div>
+                            <i class="fas fa-envelope"></i>
+                            <strong>Email:</strong> support@finventory.com
+                        </div>
+                        <div>
+                            <i class="fas fa-phone"></i>
+                            <strong>Phone:</strong> 1-800-FINVENT
+                        </div>
+                        <div>
+                            <i class="fas fa-comments"></i>
+                            <strong>Live Chat:</strong> Available 9 AM - 6 PM EST
+                        </div>
+                    </div>
+                    <p class="support-note">
+                        <strong>When contacting support, please provide:</strong> Your username, the page where the issue occurred, steps to reproduce the problem, and any error messages you saw.
+                    </p>
+                </div>
+
+                <div class="guide-navigation">
+                    <a href="/troubleshooting.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Troubleshooting
+                    </a>
+                    <a href="/help-center.html" class="btn btn-primary">
+                        <i class="fas fa-home"></i> Help Center
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        checkAuth();
+        setCurrentPageUser();
+    </script>
+</body>
+</html>

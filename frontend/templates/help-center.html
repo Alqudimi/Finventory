@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center - Finventory</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="app-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Finventory</span>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search help articles..." id="help-search">
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-dropdown">
+                    <div class="user-info" onclick="toggleUserMenu()">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <div id="user-name" class="user-name">User</div>
+                            <div id="user-role" class="user-role">Role</div>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="user-menu" id="user-menu">
+                        <a href="/dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                        <a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <aside class="sidebar" id="app-sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-question-circle"></i> Help Center</h2>
+                <p>Find answers & support</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Help Resources</div>
+                    <a class="nav-link active" href="/help-center.html">
+                        <i class="fas fa-home"></i> Help Home
+                    </a>
+                    <a class="nav-link" href="/getting-started.html">
+                        <i class="fas fa-rocket"></i> Getting Started
+                    </a>
+                    <a class="nav-link" href="/user-guide.html">
+                        <i class="fas fa-book"></i> User Guide
+                    </a>
+                    <a class="nav-link" href="/features-guide.html">
+                        <i class="fas fa-star"></i> Features Overview
+                    </a>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-section-title">Support</div>
+                    <a class="nav-link" href="/faq.html">
+                        <i class="fas fa-question"></i> FAQ
+                    </a>
+                    <a class="nav-link" href="/troubleshooting.html">
+                        <i class="fas fa-wrench"></i> Troubleshooting
+                    </a>
+                    <a class="nav-link" href="/common-issues.html">
+                        <i class="fas fa-exclamation-triangle"></i> Common Issues
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Navigation</div>
+                    <a class="nav-link" href="/dashboard.html">
+                        <i class="fas fa-arrow-left"></i> Back to Dashboard
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Help Center</h1>
+                <div class="breadcrumb">
+                    <i class="fas fa-question-circle"></i> <span>Help Center</span>
+                </div>
+            </div>
+
+            <div class="help-hero">
+                <h2>How can we help you today?</h2>
+                <p>Search our knowledge base or browse categories below</p>
+            </div>
+
+            <div class="help-categories">
+                <div class="help-category-card">
+                    <a href="/getting-started.html">
+                        <div class="help-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>Getting Started</h3>
+                        <p>Learn the basics and set up your account</p>
+                        <span class="help-link">Start here <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+
+                <div class="help-category-card">
+                    <a href="/user-guide.html">
+                        <div class="help-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h3>User Guide</h3>
+                        <p>Comprehensive guide to all features</p>
+                        <span class="help-link">Read guide <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+
+                <div class="help-category-card">
+                    <a href="/features-guide.html">
+                        <div class="help-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Features Overview</h3>
+                        <p>Explore what Finventory can do</p>
+                        <span class="help-link">Explore features <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+
+                <div class="help-category-card">
+                    <a href="/faq.html">
+                        <div class="help-icon">
+                            <i class="fas fa-question"></i>
+                        </div>
+                        <h3>FAQ</h3>
+                        <p>Frequently asked questions</p>
+                        <span class="help-link">View FAQ <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+
+                <div class="help-category-card">
+                    <a href="/troubleshooting.html">
+                        <div class="help-icon">
+                            <i class="fas fa-wrench"></i>
+                        </div>
+                        <h3>Troubleshooting</h3>
+                        <p>Fix common problems quickly</p>
+                        <span class="help-link">Get help <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+
+                <div class="help-category-card">
+                    <a href="/common-issues.html">
+                        <div class="help-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3>Common Issues</h3>
+                        <p>Solutions to frequent problems</p>
+                        <span class="help-link">Find solutions <i class="fas fa-arrow-right"></i></span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card mt-30">
+                <div class="card-header">
+                    <h2>Popular Articles</h2>
+                </div>
+                <div class="help-articles">
+                    <a href="/getting-started.html#first-login" class="help-article">
+                        <i class="fas fa-file-alt"></i>
+                        <div>
+                            <h4>How to log in for the first time</h4>
+                            <p>Learn how to access your Finventory account</p>
+                        </div>
+                    </a>
+                    <a href="/user-guide.html#creating-invoice" class="help-article">
+                        <i class="fas fa-file-alt"></i>
+                        <div>
+                            <h4>Creating your first invoice</h4>
+                            <p>Step-by-step guide to generating invoices</p>
+                        </div>
+                    </a>
+                    <a href="/user-guide.html#inventory" class="help-article">
+                        <i class="fas fa-file-alt"></i>
+                        <div>
+                            <h4>Managing inventory and stock</h4>
+                            <p>Track and manage your product inventory</p>
+                        </div>
+                    </a>
+                    <a href="/troubleshooting.html#login-issues" class="help-article">
+                        <i class="fas fa-file-alt"></i>
+                        <div>
+                            <h4>Can't log in? Here's what to do</h4>
+                            <p>Troubleshoot login and authentication issues</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="card mt-30">
+                <div class="card-header">
+                    <h2>Need More Help?</h2>
+                </div>
+                <div class="help-contact">
+                    <p>Can't find what you're looking for? Our support team is here to help.</p>
+                    <div class="help-contact-options">
+                        <div class="contact-option">
+                            <i class="fas fa-envelope"></i>
+                            <h4>Email Support</h4>
+                            <p>support@finventory.com</p>
+                        </div>
+                        <div class="contact-option">
+                            <i class="fas fa-comments"></i>
+                            <h4>Live Chat</h4>
+                            <p>Available 9 AM - 6 PM EST</p>
+                        </div>
+                        <div class="contact-option">
+                            <i class="fas fa-phone"></i>
+                            <h4>Phone Support</h4>
+                            <p>1-800-FINVENT</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        checkAuth();
+        setCurrentPageUser();
+    </script>
+</body>
+</html>

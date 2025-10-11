@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting Started - Finventory</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="app-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Finventory</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-dropdown">
+                    <div class="user-info" onclick="toggleUserMenu()">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <div id="user-name" class="user-name">User</div>
+                            <div id="user-role" class="user-role">Role</div>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="user-menu" id="user-menu">
+                        <a href="/dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                        <a href="/help-center.html"><i class="fas fa-question-circle"></i> Help Center</a>
+                        <a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <aside class="sidebar" id="app-sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-rocket"></i> Getting Started</h2>
+                <p>Quick start guide</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Quick Links</div>
+                    <a class="nav-link" href="#first-login">
+                        <i class="fas fa-sign-in-alt"></i> First Login
+                    </a>
+                    <a class="nav-link" href="#dashboard-overview">
+                        <i class="fas fa-chart-pie"></i> Dashboard Overview
+                    </a>
+                    <a class="nav-link" href="#initial-setup">
+                        <i class="fas fa-cog"></i> Initial Setup
+                    </a>
+                    <a class="nav-link" href="#adding-data">
+                        <i class="fas fa-plus"></i> Adding Your Data
+                    </a>
+                    <a class="nav-link" href="#next-steps">
+                        <i class="fas fa-forward"></i> Next Steps
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Navigation</div>
+                    <a class="nav-link" href="/help-center.html">
+                        <i class="fas fa-arrow-left"></i> Back to Help
+                    </a>
+                    <a class="nav-link" href="/dashboard.html">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Getting Started</h1>
+                <div class="breadcrumb">
+                    <i class="fas fa-rocket"></i> <span>Help</span> / <span>Getting Started</span>
+                </div>
+            </div>
+
+            <div class="guide-content">
+                <section class="guide-section" id="first-login">
+                    <h2><i class="fas fa-sign-in-alt"></i> First Login</h2>
+                    <div class="guide-text">
+                        <p>Welcome to Finventory! Here's how to get started:</p>
+                        <ol>
+                            <li><strong>Access the login page</strong> - Navigate to your Finventory URL</li>
+                            <li><strong>Enter your credentials</strong> - Use the username and password provided by your administrator</li>
+                            <li><strong>Test credentials for demo:</strong>
+                                <ul>
+                                    <li>Admin: username: <code>admin</code> / password: <code>admin</code></li>
+                                    <li>Accountant: username: <code>accountant</code> / password: <code>accountant</code></li>
+                                    <li>Inventory Manager: username: <code>inventory</code> / password: <code>inventory</code></li>
+                                </ul>
+                            </li>
+                            <li><strong>Change your password</strong> - For security, change your password after first login</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="dashboard-overview">
+                    <h2><i class="fas fa-chart-pie"></i> Dashboard Overview</h2>
+                    <div class="guide-text">
+                        <p>The dashboard is your command center, showing:</p>
+                        <ul>
+                            <li><strong>Financial Overview</strong> - Total sales, expenses, and profit at a glance</li>
+                            <li><strong>Inventory Status</strong> - Stock value and low stock alerts</li>
+                            <li><strong>Business Metrics</strong> - Customer count, supplier count, and pending invoices</li>
+                            <li><strong>Recent Activity</strong> - Latest transactions and top products</li>
+                        </ul>
+                        <p><strong>Navigation:</strong> Use the sidebar menu to access different sections like Customers, Products, Invoices, and Reports.</p>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="initial-setup">
+                    <h2><i class="fas fa-cog"></i> Initial Setup</h2>
+                    <div class="guide-text">
+                        <p>Before you start using Finventory, complete these setup steps:</p>
+                        
+                        <h3>1. Configure System Settings</h3>
+                        <ul>
+                            <li>Set up <strong>Currencies</strong> - Add your business currencies</li>
+                            <li>Configure <strong>Taxes</strong> - Define tax rates for your region</li>
+                            <li>Create <strong>Bank Accounts</strong> - Link your business accounts</li>
+                        </ul>
+
+                        <h3>2. Set Up Inventory</h3>
+                        <ul>
+                            <li>Create <strong>Warehouses</strong> - Define storage locations</li>
+                            <li>Add <strong>Product Categories</strong> - Organize your inventory</li>
+                        </ul>
+
+                        <h3>3. Add Business Contacts</h3>
+                        <ul>
+                            <li>Import or add <strong>Customers</strong></li>
+                            <li>Import or add <strong>Suppliers</strong></li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="adding-data">
+                    <h2><i class="fas fa-plus"></i> Adding Your Data</h2>
+                    <div class="guide-text">
+                        <h3>Adding Products</h3>
+                        <ol>
+                            <li>Navigate to <strong>Inventory → Products</strong></li>
+                            <li>Click <strong>"Add Product"</strong></li>
+                            <li>Fill in product details (name, SKU, price, stock level)</li>
+                            <li>Assign to a warehouse and category</li>
+                            <li>Click <strong>"Save"</strong></li>
+                        </ol>
+
+                        <h3>Creating Invoices</h3>
+                        <ol>
+                            <li>Go to <strong>Sales → Invoices</strong></li>
+                            <li>Click <strong>"Create Invoice"</strong></li>
+                            <li>Select a customer</li>
+                            <li>Add line items (products/services)</li>
+                            <li>Review totals and tax calculations</li>
+                            <li>Click <strong>"Save & Send"</strong></li>
+                        </ol>
+
+                        <h3>Recording Purchases</h3>
+                        <ol>
+                            <li>Navigate to <strong>Purchases → Purchases</strong></li>
+                            <li>Click <strong>"Add Purchase"</strong></li>
+                            <li>Select supplier and products</li>
+                            <li>Enter quantities and prices</li>
+                            <li>Save to update inventory automatically</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="next-steps">
+                    <h2><i class="fas fa-forward"></i> Next Steps</h2>
+                    <div class="guide-text">
+                        <p>Now that you're familiar with the basics, explore these advanced features:</p>
+                        <ul>
+                            <li><a href="/user-guide.html#recurring-invoices">Set up recurring invoices</a> for subscription-based billing</li>
+                            <li><a href="/user-guide.html#budgets">Create budgets</a> to track and control spending</li>
+                            <li><a href="/user-guide.html#reports">Generate reports</a> for financial insights</li>
+                            <li><a href="/user-guide.html#analytics">Use analytics</a> to identify trends</li>
+                            <li><a href="/features-guide.html#ai">Explore AI features</a> for automated insights</li>
+                        </ul>
+
+                        <div class="guide-tip">
+                            <i class="fas fa-lightbulb"></i>
+                            <div>
+                                <strong>Pro Tip:</strong> Take advantage of the audit log feature to track all changes made in the system. This is helpful for compliance and troubleshooting.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="guide-navigation">
+                    <a href="/help-center.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Help Center
+                    </a>
+                    <a href="/user-guide.html" class="btn btn-primary">
+                        User Guide <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        checkAuth();
+        setCurrentPageUser();
+    </script>
+</body>
+</html>

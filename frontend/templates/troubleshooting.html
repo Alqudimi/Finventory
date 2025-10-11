@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Troubleshooting - Finventory</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="app-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Finventory</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-dropdown">
+                    <div class="user-info" onclick="toggleUserMenu()">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <div id="user-name" class="user-name">User</div>
+                            <div id="user-role" class="user-role">Role</div>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="user-menu" id="user-menu">
+                        <a href="/dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                        <a href="/help-center.html"><i class="fas fa-question-circle"></i> Help Center</a>
+                        <a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <aside class="sidebar" id="app-sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-wrench"></i> Troubleshooting</h2>
+                <p>Fix common problems</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Issues</div>
+                    <a class="nav-link" href="#login-issues"><i class="fas fa-sign-in-alt"></i> Login Issues</a>
+                    <a class="nav-link" href="#data-issues"><i class="fas fa-database"></i> Data Issues</a>
+                    <a class="nav-link" href="#performance"><i class="fas fa-tachometer-alt"></i> Performance</a>
+                    <a class="nav-link" href="#printing"><i class="fas fa-print"></i> Printing</a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Navigation</div>
+                    <a class="nav-link" href="/help-center.html">
+                        <i class="fas fa-arrow-left"></i> Back to Help
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Troubleshooting Guide</h1>
+                <div class="breadcrumb">
+                    <i class="fas fa-tools"></i> <span>Help</span> / <span>Troubleshooting</span>
+                </div>
+            </div>
+
+            <div class="guide-content">
+                <section class="guide-section" id="login-issues">
+                    <h2><i class="fas fa-sign-in-alt"></i> Login Issues</h2>
+                    <div class="guide-text">
+                        <div class="troubleshoot-item">
+                            <h3>Problem: Can't log in - "Invalid credentials" error</h3>
+                            <div class="solution">
+                                <h4>Solutions:</h4>
+                                <ol>
+                                    <li><strong>Check your credentials</strong> - Ensure username and password are correct (case-sensitive)</li>
+                                    <li><strong>Clear browser cache</strong> - Sometimes cached data can cause issues
+                                        <ul>
+                                            <li>Chrome/Edge: Ctrl+Shift+Delete</li>
+                                            <li>Firefox: Ctrl+Shift+Delete</li>
+                                            <li>Safari: Cmd+Option+E</li>
+                                        </ul>
+                                    </li>
+                                    <li><strong>Try incognito/private mode</strong> - This helps identify browser extension conflicts</li>
+                                    <li><strong>Contact admin</strong> - Your account may be locked or need password reset</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="troubleshoot-item">
+                            <h3>Problem: Session keeps expiring</h3>
+                            <div class="solution">
+                                <h4>Solutions:</h4>
+                                <ul>
+                                    <li>Check your system time is correct</li>
+                                    <li>Enable cookies in your browser settings</li>
+                                    <li>Don't use "Private/Incognito" mode for regular work</li>
+                                    <li>Contact IT if you're behind a corporate firewall</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="troubleshoot-item">
+                            <h3>Problem: "Access Denied" when trying to access a page</h3>
+                            <div class="solution">
+                                <h4>Solutions:</h4>
+                                <ul>
+                                    <li>Your user role may not have permission for that feature</li>
+                                    <li>Contact your administrator to request access</li>
+                                    <li>Verify you're logged in (check if session expired)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="data-issues">
+                    <h2><i class="fas fa-database"></i> Data & Display Issues</h2>
+                    <div class="guide-text">
+                        <div class="troubleshoot-item">
+                            <h3>Problem: Data not showing or appears incorrect</h3>
+                            <div class="solution">
+                                <h4>Solutions:</h4>
+                                <ol>
+                                    <li><strong>Refresh the page</strong> - Press F5 or Ctrl+R</li>
+                                    <li><strong>Hard refresh</strong> - Ctrl+Shift+R (clears cached data)</li>
+                                    <li><strong>Check filters</strong> - You may have active filters limiting results</li>
+                                    <li><strong>Verify date ranges</strong> - Reports may be filtered to specific periods</li>
+                                    <li><strong>Check permissions</strong> - You may only see data you have access to</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="troubleshoot-item">
+                            <h3>Problem: Changes not saving</h3>
+                            <div class="solution">
+                                <h4>Solutions:</h4>
+                                <ul>
+                                    <li>Ensure all required fields are filled (marked with *)</li>
+                                    <li>Check for error messages at the top of the form</li>
+                                    <li>Verify you clicked "Save" not just "Cancel"</li>
+                                    <li>Check your internet connection</li>
+                                    <li>Try again after refreshing the page</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="troubleshoot-item">
+                            <h3>Problem: Stock levels are incorrect</h3>
+                            <div class="solution">
+                                <h4>Solutions:</h4>
+                                <ol>
+                                    <li>Check if there are pending transactions not yet recorded</li>
+                                    <li>Review recent stock adjustments in the audit log</li>
+                                    <li>Verify warehouse location - stock may be in different warehouse</li>
+                                    <li>Run the Inventory Report to see full transaction history</li>
+                                    <li>Contact support if discrepancies persist</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="performance">
+                    <h2><i class="fas fa-tachometer-alt"></i> Performance Issues</h2>
+                    <div class="guide-text">
+                        <div class="troubleshoot-item">
+                            <h3>Problem: Application is slow or freezing</h3>
+                            <div class="solution">
+                                <h4>Solutions:</h4>
+                                <ol>
+                                    <li><strong>Close unused tabs</strong> - Free up browser memory</li>
+                                    <li><strong>Clear browser cache</strong> - Remove old cached files</li>
+                                    <li><strong>Update browser</strong> - Use the latest version</li>
+                                    <li><strong>Check internet speed</strong> - Run a speed test</li>
+                                    <li><strong>Disable browser extensions</strong> - They can slow down performance</li>
+                                    <li><strong>Reduce date range</strong> - When running reports, use smaller date ranges</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="troubleshoot-item">
+                            <h3>Problem: Page won't load or times out</h3>
+                            <div class="solution">
+                                <h4>Solutions:</h4>
+                                <ul>
+                                    <li>Check your internet connection</li>
+                                    <li>Try accessing from a different network</li>
+                                    <li>Refresh the page (F5)</li>
+                                    <li>Clear DNS cache: Run <code>ipconfig /flushdns</code> (Windows) or <code>sudo dscacheutil -flushcache</code> (Mac)</li>
+                                    <li>Contact IT if the issue persists</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="printing">
+                    <h2><i class="fas fa-print"></i> Printing & Export Issues</h2>
+                    <div class="guide-text">
+                        <div class="troubleshoot-item">
+                            <h3>Problem: Invoice/Report not printing correctly</h3>
+                            <div class="solution">
+                                <h4>Solutions:</h4>
+                                <ol>
+                                    <li><strong>Use the Print button</strong> - Don't use browser's native print (Ctrl+P)</li>
+                                    <li><strong>Check print preview</strong> - Verify layout before printing</li>
+                                    <li><strong>Export as PDF</strong> - Then print the PDF for better results</li>
+                                    <li><strong>Adjust page settings</strong> - Set margins to "Default" in print dialog</li>
+                                    <li><strong>Check printer driver</strong> - Update if necessary</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="troubleshoot-item">
+                            <h3>Problem: Export fails or file is corrupted</h3>
+                            <div class="solution">
+                                <h4>Solutions:</h4>
+                                <ul>
+                                    <li>Try exporting to a different format (PDF vs Excel)</li>
+                                    <li>Reduce the data size (use filters or smaller date range)</li>
+                                    <li>Disable popup blocker for Finventory</li>
+                                    <li>Check disk space on your device</li>
+                                    <li>Try from a different browser</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="guide-tip">
+                    <i class="fas fa-life-ring"></i>
+                    <div>
+                        <strong>Still Need Help?</strong> If these solutions don't resolve your issue, check the <a href="/common-issues.html">Common Issues</a> page or contact support at support@finventory.com
+                    </div>
+                </div>
+
+                <div class="guide-navigation">
+                    <a href="/faq.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> FAQ
+                    </a>
+                    <a href="/common-issues.html" class="btn btn-primary">
+                        Common Issues <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        checkAuth();
+        setCurrentPageUser();
+    </script>
+</body>
+</html>

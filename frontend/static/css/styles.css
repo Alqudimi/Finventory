@@ -1226,3 +1226,590 @@ tr:hover {
     gap: 8px;
     cursor: pointer;
 }
+
+/* Help & Troubleshooting Pages */
+.help-hero {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 12px;
+    margin-bottom: 40px;
+}
+
+.help-hero h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.help-hero p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+.help-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.help-category-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--border-color);
+}
+
+.help-category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.help-category-card a {
+    display: block;
+    padding: 30px;
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.help-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.help-icon i {
+    font-size: 28px;
+    color: white;
+}
+
+.help-category-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+}
+
+.help-category-card p {
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.help-link {
+    color: var(--primary-color);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.help-link i {
+    font-size: 14px;
+}
+
+.help-articles {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.help-article {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: var(--light-bg);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: background 0.3s;
+}
+
+.help-article:hover {
+    background: #e2e8f0;
+}
+
+.help-article i {
+    font-size: 24px;
+    color: var(--primary-color);
+}
+
+.help-article h4 {
+    margin-bottom: 5px;
+    color: var(--text-primary);
+}
+
+.help-article p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.help-contact {
+    padding: 20px;
+}
+
+.help-contact p {
+    margin-bottom: 20px;
+    color: var(--text-secondary);
+}
+
+.help-contact-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.contact-option {
+    text-align: center;
+    padding: 20px;
+    background: var(--light-bg);
+    border-radius: 8px;
+}
+
+.contact-option i {
+    font-size: 32px;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.contact-option h4 {
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.contact-option p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* Guide Content */
+.guide-content {
+    max-width: 900px;
+}
+
+.guide-section {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    border: 1px solid var(--border-color);
+}
+
+.guide-section h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.guide-section h2 i {
+    color: var(--primary-color);
+}
+
+.guide-section h3 {
+    font-size: 20px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+.guide-text {
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+.guide-text ul, .guide-text ol {
+    margin-left: 20px;
+    margin-bottom: 15px;
+}
+
+.guide-text li {
+    margin-bottom: 8px;
+}
+
+.guide-text code {
+    background: var(--light-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: var(--primary-color);
+}
+
+.guide-tip {
+    background: #fef3c7;
+    border-left: 4px solid var(--warning-color);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+    display: flex;
+    align-items: start;
+    gap: 15px;
+}
+
+.guide-tip i {
+    font-size: 24px;
+    color: var(--warning-color);
+    margin-top: 2px;
+}
+
+.guide-tip strong {
+    color: var(--text-primary);
+}
+
+.guide-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.guide-navigation .btn {
+    flex: 1;
+}
+
+/* Features Grid */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.feature-card {
+    background: var(--light-bg);
+    padding: 25px;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+}
+
+.feature-card i {
+    font-size: 36px;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+}
+
+.feature-card p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* FAQ Accordion */
+.faq-list {
+    margin-top: 20px;
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 15px;
+}
+
+.faq-question {
+    cursor: pointer;
+    padding: 15px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.faq-question:hover {
+    color: var(--primary-color);
+}
+
+.faq-question i {
+    font-size: 14px;
+    transition: transform 0.3s;
+}
+
+.faq-item.active .faq-question i {
+    transform: rotate(90deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    color: var(--text-secondary);
+}
+
+.faq-item.active .faq-answer {
+    max-height: 500px;
+    padding-bottom: 20px;
+}
+
+.faq-answer ul {
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.faq-answer li {
+    margin-bottom: 8px;
+}
+
+/* Troubleshooting */
+.troubleshoot-item {
+    background: var(--light-bg);
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.troubleshoot-item h3 {
+    color: var(--danger-color);
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.solution h4 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.solution ul, .solution ol {
+    margin-left: 20px;
+    color: var(--text-secondary);
+}
+
+.solution li {
+    margin-bottom: 8px;
+}
+
+.solution strong {
+    color: var(--text-primary);
+}
+
+/* Error Solutions */
+.error-solution {
+    border-left: 4px solid var(--danger-color);
+    background: #fef2f2;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.error-code {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #fecaca;
+}
+
+.error-code i {
+    color: var(--danger-color);
+    font-size: 20px;
+}
+
+.error-code span {
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+    color: var(--danger-color);
+}
+
+/* Workflow Issues */
+.workflow-issue {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.workflow-issue h3 {
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.calc-issue {
+    background: #eff6ff;
+    border-left: 4px solid var(--primary-color);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.calc-issue h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+/* Quick Tips */
+.quick-tips {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin: 30px 0;
+}
+
+.quick-tips h3 {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.tip-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.tip-card i {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.tip-card h4 {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.tip-card p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Support Contact */
+.support-contact {
+    background: var(--light-bg);
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 30px;
+}
+
+.support-contact h3 {
+    color: var(--text-primary);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.support-contact h3 i {
+    color: var(--primary-color);
+}
+
+.contact-methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.contact-methods > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+}
+
+.contact-methods i {
+    color: var(--primary-color);
+    font-size: 20px;
+}
+
+.support-note {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    color: var(--text-secondary);
+}
+
+.support-note strong {
+    color: var(--text-primary);
+}
+
+/* Responsive Help Pages */
+@media (max-width: 768px) {
+    .help-categories {
+        grid-template-columns: 1fr;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .help-contact-options {
+        grid-template-columns: 1fr;
+    }
+    
+    .guide-navigation {
+        flex-direction: column;
+    }
+    
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-methods {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Badge Styles */
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.badge-success {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.badge-warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-info {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.badge-danger {
+    background: #fee2e2;
+    color: #991b1b;
+}

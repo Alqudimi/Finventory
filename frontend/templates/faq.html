@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Finventory</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="app-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Finventory</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-dropdown">
+                    <div class="user-info" onclick="toggleUserMenu()">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <div id="user-name" class="user-name">User</div>
+                            <div id="user-role" class="user-role">Role</div>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="user-menu" id="user-menu">
+                        <a href="/dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                        <a href="/help-center.html"><i class="fas fa-question-circle"></i> Help Center</a>
+                        <a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <aside class="sidebar" id="app-sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-question"></i> FAQ</h2>
+                <p>Common questions</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Categories</div>
+                    <a class="nav-link" href="#general"><i class="fas fa-info-circle"></i> General</a>
+                    <a class="nav-link" href="#billing"><i class="fas fa-file-invoice-dollar"></i> Billing</a>
+                    <a class="nav-link" href="#inventory-faq"><i class="fas fa-box"></i> Inventory</a>
+                    <a class="nav-link" href="#reports-faq"><i class="fas fa-chart-bar"></i> Reports</a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Navigation</div>
+                    <a class="nav-link" href="/help-center.html">
+                        <i class="fas fa-arrow-left"></i> Back to Help
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Frequently Asked Questions</h1>
+                <div class="breadcrumb">
+                    <i class="fas fa-question"></i> <span>Help</span> / <span>FAQ</span>
+                </div>
+            </div>
+
+            <div class="guide-content">
+                <section class="guide-section" id="general">
+                    <h2><i class="fas fa-info-circle"></i> General Questions</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <h3 class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                What is Finventory?
+                            </h3>
+                            <div class="faq-answer">
+                                <p>Finventory is a comprehensive business management system that combines accounting, inventory management, and customer relationship management. It helps businesses track sales, manage inventory, generate invoices, and gain insights through reports and analytics.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                How do I reset my password?
+                            </h3>
+                            <div class="faq-answer">
+                                <p>Contact your system administrator to reset your password. For security reasons, password resets must be initiated by an admin user.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                Can I access Finventory from my mobile device?
+                            </h3>
+                            <div class="faq-answer">
+                                <p>Yes! Finventory is fully responsive and works on tablets and smartphones. Simply access the web application through your mobile browser.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                What browsers are supported?
+                            </h3>
+                            <div class="faq-answer">
+                                <p>Finventory works best on modern browsers including Chrome (recommended), Firefox, Safari, and Edge. We recommend keeping your browser up to date for the best experience.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                What are the different user roles?
+                            </h3>
+                            <div class="faq-answer">
+                                <p>There are three user roles:</p>
+                                <ul>
+                                    <li><strong>Admin</strong> - Full access to all features and settings</li>
+                                    <li><strong>Accountant</strong> - Access to financial features, invoicing, and reports</li>
+                                    <li><strong>Inventory Manager</strong> - Access to inventory, products, and warehouse management</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="billing">
+                    <h2><i class="fas fa-file-invoice-dollar"></i> Billing & Invoices</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <h3 class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                How do I send an invoice to a customer?
+                            </h3>
+                            <div class="faq-answer">
+                                <p>Create an invoice from Sales & Customers → Invoices. After filling in the details, click "Save & Send" to automatically email the invoice to the customer's registered email address.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                Can I customize invoice templates?
+                            </h3>
+                            <div class="faq-answer">
+                                <p>Yes, invoice templates can be customized through Settings. You can add your logo, change colors, modify terms and conditions, and adjust the layout.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                How do I record a partial payment?
+                            </h3>
+                            <div class="faq-answer">
+                                <p>Go to Sales & Customers → Payments, create a new payment, select the invoice, and enter the partial amount received. The system will track the remaining balance automatically.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                Can I set up recurring invoices?
+                            </h3>
+                            <div class="faq-answer">
+                                <p>Absolutely! Navigate to Sales & Customers → Recurring Invoices to set up automatic invoice generation on a schedule (weekly, monthly, quarterly, or annually).</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="inventory-faq">
+                    <h2><i class="fas fa-box"></i> Inventory Management</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <h3 class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                How does stock tracking work?
+                            </h3>
+                            <div class="faq-answer">
+                                <p>Stock levels update automatically when you create invoices (decreases stock) or record purchases (increases stock). You can also make manual adjustments when needed.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                How do I transfer stock between warehouses?
+                            </h3>
+                            <div class="faq-answer">
+                                <p>Go to Inventory → Products, select a product, and use the "Transfer Stock" function to move items from one warehouse to another. The system will update stock levels at both locations.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                Can I import products from a spreadsheet?
+                            </h3>
+                            <div class="faq-answer">
+                                <p>Yes! Use the Batch Operations feature to import products from CSV or Excel files. There's a template available to help you format your data correctly.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                What happens when stock reaches the reorder level?
+                            </h3>
+                            <div class="faq-answer">
+                                <p>When stock falls below the reorder level, the product appears in the Low Stock report. If email notifications are enabled, you'll receive an alert. This helps ensure you never run out of critical items.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="reports-faq">
+                    <h2><i class="fas fa-chart-bar"></i> Reports & Analytics</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <h3 class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                What reports are available?
+                            </h3>
+                            <div class="faq-answer">
+                                <p>Finventory offers comprehensive reports including Sales, Purchases, Profit & Loss, Balance Sheet, Cash Flow, Inventory Valuation, Tax Reports, and more. All reports can be filtered by date range and exported.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                How do I export reports?
+                            </h3>
+                            <div class="faq-answer">
+                                <p>After generating a report, use the export buttons to download in PDF, Excel, or CSV format. Reports can also be scheduled for automatic email delivery.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                Are reports real-time?
+                            </h3>
+                            <div class="faq-answer">
+                                <p>Yes! All reports reflect the latest data in real-time. Any transaction, invoice, or payment you record is immediately reflected in the reports.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <h3 class="faq-question">
+                                <i class="fas fa-chevron-right"></i>
+                                Can I schedule reports to be sent automatically?
+                            </h3>
+                            <div class="faq-answer">
+                                <p>Yes! In the Reports section, you can schedule any report to be generated and emailed automatically on a daily, weekly, or monthly basis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="guide-navigation">
+                    <a href="/features-guide.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Features
+                    </a>
+                    <a href="/troubleshooting.html" class="btn btn-primary">
+                        Troubleshooting <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        checkAuth();
+        setCurrentPageUser();
+
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const item = this.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

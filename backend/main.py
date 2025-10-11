@@ -32,11 +32,11 @@ from backend.routes import (
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
-    title="Accounting & Inventory Management System",
+    title="Finventory",
     description="""
-    ## 🎉 Enterprise-Grade Accounting & Inventory Management API
+    ## 🎉 Finventory - Enterprise Finance & Inventory Management API
 
-    A comprehensive, production-ready RESTful API for managing all aspects of accounting and inventory operations.
+    A comprehensive, production-ready RESTful API for managing all aspects of finance and inventory operations.
 
     ### 🚀 Key Features
 
@@ -221,6 +221,34 @@ async def ai_insights():
 @app.get("/ai-assistant.html")
 async def ai_assistant():
     return FileResponse("frontend/templates/ai-assistant.html")
+
+@app.get("/help-center.html")
+async def help_center():
+    return FileResponse("frontend/templates/help-center.html")
+
+@app.get("/getting-started.html")
+async def getting_started():
+    return FileResponse("frontend/templates/getting-started.html")
+
+@app.get("/user-guide.html")
+async def user_guide():
+    return FileResponse("frontend/templates/user-guide.html")
+
+@app.get("/features-guide.html")
+async def features_guide():
+    return FileResponse("frontend/templates/features-guide.html")
+
+@app.get("/faq.html")
+async def faq():
+    return FileResponse("frontend/templates/faq.html")
+
+@app.get("/troubleshooting.html")
+async def troubleshooting():
+    return FileResponse("frontend/templates/troubleshooting.html")
+
+@app.get("/common-issues.html")
+async def common_issues():
+    return FileResponse("frontend/templates/common-issues.html")
 
 @app.get("/favicon.ico")
 async def favicon():

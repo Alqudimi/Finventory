@@ -1,7 +1,7 @@
-# Accounting & Inventory Management System
+# Finventory - Finance & Inventory Management System
 
 ## Overview
-This project is a production-ready, full-stack Accounting and Inventory Management System designed to provide comprehensive financial tracking, inventory control, and business analytics. Built with a FastAPI backend and a modern JavaScript frontend, it aims to deliver a robust, scalable, and user-friendly solution for managing complex business operations. The system incorporates advanced features such as multi-currency support, detailed tax management, recurring invoicing, multi-warehouse inventory, and extensive reporting capabilities, positioning it as a powerful tool for businesses seeking to streamline their accounting and inventory processes.
+Finventory is a production-ready, full-stack Finance and Inventory Management System designed to provide comprehensive financial tracking, inventory control, and business analytics. Built with a FastAPI backend and a modern JavaScript frontend, it aims to deliver a robust, scalable, and user-friendly solution for managing complex business operations. The system incorporates advanced features such as multi-currency support, detailed tax management, recurring invoicing, multi-warehouse inventory, and extensive reporting capabilities, positioning it as a powerful tool for businesses seeking to streamline their finance and inventory processes.
 
 ## User Preferences
 - **Design Style**: Professional business-focused UI with blue and purple gradients, clean layout
@@ -10,6 +10,16 @@ This project is a production-ready, full-stack Accounting and Inventory Manageme
 - **Testing**: Seed data included for immediate testing (admin/admin, accountant/accountant, inventory/inventory)
 
 ## Recent Changes (October 2025)
+- **Rebranding to Finventory (October 11, 2025)**: Complete rebrand from "Accounting System" to "Finventory" across all templates, pages, and API metadata
+- **Comprehensive Help & Support Center (October 11, 2025)**: Created 7 comprehensive help and troubleshooting pages:
+  - Help Center (main hub with categories and popular articles)
+  - Getting Started Guide (onboarding and initial setup)
+  - User Guide (complete feature documentation)
+  - Features Overview (capabilities and AI features)
+  - FAQ (frequently asked questions)
+  - Troubleshooting (common problems and solutions)
+  - Common Issues (error messages and quick fixes)
+  - All help pages include professional styling, navigation, and are integrated into dashboard footer and user menu
 - **Comprehensive Test Suite (October 11, 2025)**: Created complete backend test infrastructure with 31 test files covering 195+ test cases:
   - All 22 API route modules (100% coverage)
   - All 17 database models (100% coverage)  
@@ -25,7 +35,7 @@ This project is a production-ready, full-stack Accounting and Inventory Manageme
   - AI Business Assistant: Interactive chat interface for business queries and expert advice
   - Intelligent Invoice Summaries: Generates professional invoice summaries for communications
 - **Complete Frontend Redesign**: Built a brand new professional frontend from scratch with comprehensive functionality
-- **Modern Design System**: Professional color scheme (blues, purples, clean whites) suitable for business/accounting applications
+- **Modern Design System**: Professional color scheme (blues, purples, clean whites) suitable for business/finance applications
 - **Comprehensive Module Coverage**: All 20+ backend features now have fully functional frontend interfaces
 - **Enhanced User Experience**: Clean navigation, responsive design, intuitive forms with modals
 - **Header & Footer (October 10, 2025)**: Added professional fixed header with search bar, notifications, and user menu. Created comprehensive footer with quick links, support info, and social media links
@@ -59,7 +69,7 @@ The system offers a comprehensive suite of features:
 - **Enterprise Features**: Audit trails for all operations, batch import/export, and email notifications.
 
 ### System Design Choices
-The project adopts a modular architecture with a clear separation of concerns between the backend and frontend. The frontend is built as a **multi-page application** with 18 separate HTML pages for different sections (login, register, dashboard, customers, suppliers, products, invoices, payments, recurring-invoices, purchases, warehouses, transactions, bank-accounts, budgets, assets, analytics, reports, audit-logs, taxes, currencies). Each page includes client-side authentication checks via `checkAuth()` and `setCurrentPageUser()` functions, ensuring proper security. The backend is structured with dedicated modules for models, routes, services, and utilities, with FastAPI routes serving each HTML page. The API is fully documented using Swagger/OpenAPI, providing an interactive interface with JWT security schemes and organized tags. The system is designed for scalability, featuring optimized database queries, lazy loading for large datasets, and pagination.
+The project adopts a modular architecture with a clear separation of concerns between the backend and frontend. The frontend is built as a **multi-page application** with 25 separate HTML pages for different sections including main application pages (login, register, dashboard, customers, suppliers, products, invoices, payments, recurring-invoices, purchases, warehouses, transactions, bank-accounts, budgets, assets, analytics, reports, audit-logs, taxes, currencies) and comprehensive help/support pages (help-center, getting-started, user-guide, features-guide, faq, troubleshooting, common-issues). Each page includes client-side authentication checks via `checkAuth()` and `setCurrentPageUser()` functions, ensuring proper security. The backend is structured with dedicated modules for models, routes, services, and utilities, with FastAPI routes serving each HTML page. The API is fully documented using Swagger/OpenAPI, providing an interactive interface with JWT security schemes and organized tags. The system is designed for scalability, featuring optimized database queries, lazy loading for large datasets, and pagination.
 
 ## External Dependencies
 

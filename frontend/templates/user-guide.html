@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Guide - Finventory</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <header class="app-header">
+            <div class="header-left">
+                <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Toggle menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Finventory</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-dropdown">
+                    <div class="user-info" onclick="toggleUserMenu()">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <div id="user-name" class="user-name">User</div>
+                            <div id="user-role" class="user-role">Role</div>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="user-menu" id="user-menu">
+                        <a href="/dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+                        <a href="/help-center.html"><i class="fas fa-question-circle"></i> Help Center</a>
+                        <a href="#" onclick="logout(); return false;"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <aside class="sidebar" id="app-sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-book"></i> User Guide</h2>
+                <p>Complete reference</p>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Topics</div>
+                    <a class="nav-link" href="#customers"><i class="fas fa-users"></i> Customers</a>
+                    <a class="nav-link" href="#invoices"><i class="fas fa-file-invoice"></i> Invoices</a>
+                    <a class="nav-link" href="#inventory"><i class="fas fa-box"></i> Inventory</a>
+                    <a class="nav-link" href="#purchases"><i class="fas fa-shopping-cart"></i> Purchases</a>
+                    <a class="nav-link" href="#finance"><i class="fas fa-dollar-sign"></i> Finance</a>
+                    <a class="nav-link" href="#reports"><i class="fas fa-chart-bar"></i> Reports</a>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Navigation</div>
+                    <a class="nav-link" href="/help-center.html">
+                        <i class="fas fa-arrow-left"></i> Back to Help
+                    </a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1>User Guide</h1>
+                <div class="breadcrumb">
+                    <i class="fas fa-book"></i> <span>Help</span> / <span>User Guide</span>
+                </div>
+            </div>
+
+            <div class="guide-content">
+                <section class="guide-section" id="customers">
+                    <h2><i class="fas fa-users"></i> Managing Customers</h2>
+                    <div class="guide-text">
+                        <h3>Adding a Customer</h3>
+                        <ol>
+                            <li>Go to <strong>Sales & Customers → Customers</strong></li>
+                            <li>Click <strong>"Add Customer"</strong></li>
+                            <li>Enter customer information:
+                                <ul>
+                                    <li>Name (required)</li>
+                                    <li>Email address</li>
+                                    <li>Phone number</li>
+                                    <li>Billing and shipping address</li>
+                                    <li>Tax ID (if applicable)</li>
+                                </ul>
+                            </li>
+                            <li>Click <strong>"Save"</strong></li>
+                        </ol>
+
+                        <h3>Editing Customer Information</h3>
+                        <p>Click the edit icon next to any customer to update their details. All changes are tracked in the audit log.</p>
+
+                        <h3>Customer Statement</h3>
+                        <p>View a customer's transaction history, outstanding invoices, and payment history from their detail page.</p>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="invoices">
+                    <h2><i class="fas fa-file-invoice"></i> Creating & Managing Invoices</h2>
+                    <div class="guide-text">
+                        <h3 id="creating-invoice">Creating an Invoice</h3>
+                        <ol>
+                            <li>Navigate to <strong>Sales & Customers → Invoices</strong></li>
+                            <li>Click <strong>"Create Invoice"</strong></li>
+                            <li>Select a customer from the dropdown</li>
+                            <li>Add line items:
+                                <ul>
+                                    <li>Select product or enter custom item</li>
+                                    <li>Enter quantity</li>
+                                    <li>Unit price auto-fills (can be edited)</li>
+                                    <li>Apply discounts if needed</li>
+                                </ul>
+                            </li>
+                            <li>Review automatic tax calculation</li>
+                            <li>Add notes or terms (optional)</li>
+                            <li>Click <strong>"Save & Send"</strong> to email invoice to customer</li>
+                        </ol>
+
+                        <h3>Invoice Status</h3>
+                        <ul>
+                            <li><span class="badge badge-warning">Draft</span> - Invoice is being prepared</li>
+                            <li><span class="badge badge-info">Sent</span> - Invoice sent to customer</li>
+                            <li><span class="badge badge-success">Paid</span> - Payment received</li>
+                            <li><span class="badge badge-danger">Overdue</span> - Payment deadline passed</li>
+                        </ul>
+
+                        <h3 id="recurring-invoices">Recurring Invoices</h3>
+                        <p>Set up automatic recurring invoices for subscription services:</p>
+                        <ol>
+                            <li>Go to <strong>Sales & Customers → Recurring Invoices</strong></li>
+                            <li>Create a template invoice</li>
+                            <li>Set frequency (weekly, monthly, quarterly, annually)</li>
+                            <li>Define start and end dates</li>
+                            <li>System automatically generates invoices on schedule</li>
+                        </ol>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="inventory">
+                    <h2><i class="fas fa-box"></i> Inventory Management</h2>
+                    <div class="guide-text">
+                        <h3>Adding Products</h3>
+                        <ol>
+                            <li>Navigate to <strong>Inventory → Products</strong></li>
+                            <li>Click <strong>"Add Product"</strong></li>
+                            <li>Enter product details:
+                                <ul>
+                                    <li>Name and description</li>
+                                    <li>SKU (Stock Keeping Unit)</li>
+                                    <li>Barcode (optional - can be generated)</li>
+                                    <li>Category</li>
+                                    <li>Unit price</li>
+                                    <li>Cost price</li>
+                                    <li>Stock quantity</li>
+                                    <li>Reorder level (low stock alert threshold)</li>
+                                </ul>
+                            </li>
+                            <li>Assign to warehouse location</li>
+                            <li>Click <strong>"Save"</strong></li>
+                        </ol>
+
+                        <h3>Stock Management</h3>
+                        <p><strong>Automatic Updates:</strong> Stock levels update automatically when:</p>
+                        <ul>
+                            <li>Products are sold (via invoices)</li>
+                            <li>Purchase orders are received</li>
+                            <li>Stock adjustments are made</li>
+                        </ul>
+
+                        <h3>Low Stock Alerts</h3>
+                        <p>When inventory falls below the reorder level, products appear in the Low Stock report. Set up email notifications in Settings.</p>
+
+                        <h3>Warehouses</h3>
+                        <p>Create multiple warehouse locations to track inventory across different sites. Transfer stock between warehouses using the transfer function.</p>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="purchases">
+                    <h2><i class="fas fa-shopping-cart"></i> Purchase Management</h2>
+                    <div class="guide-text">
+                        <h3>Recording Purchases</h3>
+                        <ol>
+                            <li>Go to <strong>Purchases → Purchases</strong></li>
+                            <li>Click <strong>"Add Purchase"</strong></li>
+                            <li>Select supplier</li>
+                            <li>Add purchased items with quantities</li>
+                            <li>Enter purchase prices</li>
+                            <li>Select destination warehouse</li>
+                            <li>Save to automatically update inventory levels</li>
+                        </ol>
+
+                        <h3>Managing Suppliers</h3>
+                        <p>Add and manage supplier information in <strong>Purchases → Suppliers</strong>. Track purchase history and outstanding payments for each supplier.</p>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="finance">
+                    <h2><i class="fas fa-dollar-sign"></i> Financial Management</h2>
+                    <div class="guide-text">
+                        <h3>Recording Payments</h3>
+                        <p>Record customer payments from <strong>Sales & Customers → Payments</strong>. Link payments to specific invoices to track outstanding balances.</p>
+
+                        <h3>Transactions</h3>
+                        <p>All financial activities are recorded as transactions. View complete transaction history in <strong>Finance → Transactions</strong>.</p>
+
+                        <h3>Bank Accounts</h3>
+                        <p>Set up bank accounts in <strong>Finance → Bank Accounts</strong> to track cash flow across multiple accounts.</p>
+
+                        <h3 id="budgets">Budget Management</h3>
+                        <ol>
+                            <li>Navigate to <strong>Finance → Budgets</strong></li>
+                            <li>Create budget for specific period</li>
+                            <li>Set budget amounts by category</li>
+                            <li>Monitor actual vs. budgeted spending</li>
+                            <li>Receive alerts when approaching limits</li>
+                        </ol>
+
+                        <h3>Fixed Assets</h3>
+                        <p>Track depreciation and value of fixed assets like equipment, vehicles, and property in <strong>Finance → Fixed Assets</strong>.</p>
+                    </div>
+                </section>
+
+                <section class="guide-section" id="reports">
+                    <h2><i class="fas fa-chart-bar"></i> Reports & Analytics</h2>
+                    <div class="guide-text">
+                        <h3>Available Reports</h3>
+                        <ul>
+                            <li><strong>Sales Report</strong> - Revenue by period, customer, product</li>
+                            <li><strong>Purchase Report</strong> - Spending analysis by supplier</li>
+                            <li><strong>Profit & Loss</strong> - Income statement</li>
+                            <li><strong>Balance Sheet</strong> - Assets, liabilities, equity</li>
+                            <li><strong>Cash Flow</strong> - Money in and out</li>
+                            <li><strong>Inventory Report</strong> - Stock levels, valuation</li>
+                            <li><strong>Tax Report</strong> - Tax collected and payable</li>
+                        </ul>
+
+                        <h3>Generating Reports</h3>
+                        <ol>
+                            <li>Go to <strong>Reports & Analytics → Reports</strong></li>
+                            <li>Select report type</li>
+                            <li>Choose date range</li>
+                            <li>Apply filters (customer, product, etc.)</li>
+                            <li>Click <strong>"Generate"</strong></li>
+                            <li>Export to PDF or Excel if needed</li>
+                        </ol>
+
+                        <h3>Analytics Dashboard</h3>
+                        <p>View real-time analytics and trends in <strong>Reports & Analytics → Analytics</strong>. Interactive charts show sales trends, top products, customer analysis, and more.</p>
+                    </div>
+                </section>
+
+                <div class="guide-tip">
+                    <i class="fas fa-lightbulb"></i>
+                    <div>
+                        <strong>Quick Tip:</strong> Use keyboard shortcuts for faster navigation. Press <code>Ctrl + K</code> to open the quick search bar from anywhere in the application.
+                    </div>
+                </div>
+
+                <div class="guide-navigation">
+                    <a href="/getting-started.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Getting Started
+                    </a>
+                    <a href="/features-guide.html" class="btn btn-primary">
+                        Features Overview <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        checkAuth();
+        setCurrentPageUser();
+    </script>
+</body>
+</html>
