@@ -26,6 +26,7 @@ from backend.routes import (
     barcodes_router,
     audit_logs_router,
     batch_operations_router,
+    ai_features_router,
 )
 
 Base.metadata.create_all(bind=engine)
@@ -46,6 +47,7 @@ app = FastAPI(
     * **Analytics & Reporting**: Advanced analytics with predictive forecasting
     * **Audit & Compliance**: Comprehensive audit trail and activity logging
     * **Batch Operations**: Bulk import/export capabilities for efficient data management
+    * **AI-Powered Features**: Intelligent transaction categorization, product descriptions, financial insights, and business assistant
 
     ### 📚 Authentication
 
@@ -91,6 +93,7 @@ app = FastAPI(
         {"name": "Audit Logs", "description": "Activity logging and compliance"},
         {"name": "Batch Operations", "description": "Bulk import/export operations"},
         {"name": "Reports", "description": "Financial and inventory reporting"},
+        {"name": "AI Features", "description": "AI-powered insights and automation"},
     ]
 )
 
@@ -123,6 +126,7 @@ app.include_router(analytics_router)
 app.include_router(barcodes_router)
 app.include_router(audit_logs_router)
 app.include_router(batch_operations_router)
+app.include_router(ai_features_router)
 
 app.mount("/static", StaticFiles(directory="frontend/static"), name="static")
 
@@ -209,6 +213,14 @@ async def taxes():
 @app.get("/currencies.html")
 async def currencies():
     return FileResponse("frontend/templates/currencies.html")
+
+@app.get("/ai-insights.html")
+async def ai_insights():
+    return FileResponse("frontend/templates/ai-insights.html")
+
+@app.get("/ai-assistant.html")
+async def ai_assistant():
+    return FileResponse("frontend/templates/ai-assistant.html")
 
 @app.get("/favicon.ico")
 async def favicon():

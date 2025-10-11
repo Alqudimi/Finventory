@@ -59,7 +59,13 @@ async function loadProducts() {
                     </div>
                     <div class="form-group">
                         <label>Description</label>
-                        <textarea id="product-description" rows="3"></textarea>
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <textarea id="product-description" rows="3"></textarea>
+                            <button type="button" class="btn btn-secondary" onclick="generateDescription()" style="align-self: flex-start;">
+                                <i class="fas fa-magic"></i> Generate AI Description
+                            </button>
+                            <small id="ai-description-status" style="color: #666; display: none;"></small>
+                        </div>
                     </div>
                     <div class="grid-2">
                         <div class="form-group">
@@ -210,4 +216,50 @@ function filterProducts() {
         const text = row.textContent.toLowerCase();
         row.style.display = text.includes(search) ? '' : 'none';
     });
+}
+
+async function generateDescription() {
+    const name = document.getElementById('product-name').value;
+    const category = document.getElementById('product-category').value;
+    const price = parseFloat(document.getElementById('product-price').value);
+    const existingDesc = document.getElementById('product-description').value;
+
+    if (!name || !price) {
+        showAlert('Please enter product name and price first', 'warning');
+        return;
+    }
+
+    const statusElement = document.getElementById('ai-description-status');
+    statusElement.style.display = 'block';
+    statusElement.innerHTML = '<i class="fas fa-spinner fa-spin"></i> AI is generating description...';
+
+    try {
+        const result = await apiRequest('/ai/generate-product-description', {
+            method: 'POST',
+            body: JSON.stringify({
+                product_name: name,
+                category: category || 'General',
+                price: price,
+                existing_description: existingDesc || null
+            })
+        });
+
+        const descriptionField = document.getElementById('product-description');
+        descriptionField.value = result.description;
+        
+        statusElement.innerHTML = `
+            <i class="fas fa-check-circle" style="color: #27ae60;"></i> AI generated description successfully!
+            <br><small><strong>Key Features:</strong> ${result.features.join(', ')}</small>
+            <br><small><strong>Selling Points:</strong> ${result.selling_points.join(', ')}</small>
+        `;
+        statusElement.style.color = '#27ae60';
+
+        setTimeout(() => {
+            statusElement.style.display = 'none';
+        }, 10000);
+
+    } catch (error) {
+        statusElement.style.display = 'none';
+        showAlert('AI description generation failed: ' + error.message, 'error');
+    }
 }

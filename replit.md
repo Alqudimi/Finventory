@@ -10,6 +10,12 @@ This project is a production-ready, full-stack Accounting and Inventory Manageme
 - **Testing**: Seed data included for immediate testing (admin/admin, accountant/accountant, inventory/inventory)
 
 ## Recent Changes (October 2025)
+- **AI-Powered Features (October 11, 2025)**: Integrated Google Gemini 2.5 AI across the platform with 5 major AI capabilities:
+  - AI Transaction Categorization: Automatically categorizes financial transactions with confidence scores
+  - Smart Product Description Generator: Creates professional product descriptions with features and selling points
+  - AI Financial Insights: Comprehensive business analysis with insights, recommendations, risks, and opportunities
+  - AI Business Assistant: Interactive chat interface for business queries and expert advice
+  - Intelligent Invoice Summaries: Generates professional invoice summaries for communications
 - **Complete Frontend Redesign**: Built a brand new professional frontend from scratch with comprehensive functionality
 - **Modern Design System**: Professional color scheme (blues, purples, clean whites) suitable for business/accounting applications
 - **Comprehensive Module Coverage**: All 20+ backend features now have fully functional frontend interfaces
@@ -38,6 +44,7 @@ The backend is developed with FastAPI, a modern Python web framework, ensuring h
 The system offers a comprehensive suite of features:
 - **Authentication**: JWT token-based with role-based access control and bcrypt hashing.
 - **Dashboard**: Real-time metrics, interactive charts, recent transactions, and low stock alerts.
+- **AI-Powered Features**: Google Gemini 2.5 integration providing transaction categorization, product description generation, financial insights and recommendations, interactive business assistant chat, and intelligent invoice summaries. All AI endpoints are JWT-protected with comprehensive error handling and fallback mechanisms. See AI_FEATURES.md for complete documentation.
 - **Accounting Module**: Income/expense tracking, customer/supplier management, invoice generation, transaction history, and profit & loss reports. Includes payment tracking, tax management, recurring invoices, multi-currency support, bank reconciliation, and budget management.
 - **Inventory Module**: Product CRUD, real-time stock tracking, low-stock alerts, purchase order management, and automatic inventory updates. Features fixed asset tracking, multi-warehouse management, and barcode/QR code generation.
 - **Reports & Analytics**: Extensive reporting capabilities with CSV/PDF exports for sales, expenses, inventory, and profit & loss. Advanced analytics include sales forecasting, profit margins, and trend analysis.
@@ -57,6 +64,7 @@ The project adopts a modular architecture with a clear separation of concerns be
 - **passlib**: Password hashing.
 - **ReportLab**: PDF generation.
 - **Uvicorn**: ASGI server.
+- **Google Gemini AI**: AI features powered by Gemini 2.5 Flash and Pro models.
 
 ### Frontend
 - **Vanilla JavaScript**: Modular JavaScript architecture with separate files for each feature
@@ -69,13 +77,15 @@ The frontend is organized into modular JavaScript files:
 - **app.js**: Core authentication, API requests, and shared utilities
 - **customers.js**: Customer management functionality
 - **suppliers.js**: Supplier management functionality
-- **products.js**: Product and inventory management
-- **transactions.js**: Financial transaction management
-- **invoices.js**: Invoice creation and management
+- **products.js**: Product and inventory management (includes AI description generator)
+- **transactions.js**: Financial transaction management (includes AI categorization)
+- **invoices.js**: Invoice creation and management (includes AI summary generator)
 - **purchases.js**: Purchase order management
 - **payments.js**: Payment tracking and recurring invoices
 - **settings.js**: Tax and currency configuration
 - **finance.js**: Bank accounts, budgets, assets, and warehouses
 - **analytics.js**: Analytics dashboard and insights
+- **ai-insights.js**: AI financial insights and recommendations dashboard
+- **ai-assistant.js**: Interactive AI business assistant chat interface
 - **reports.js**: Report generation and batch operations
 - **audit.js**: Audit log viewer

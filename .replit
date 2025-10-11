@@ -1,7 +1,7 @@
 modules = ["python-3.11", "nodejs-20", "web"]
 [agent]
 expertMode = true
-integrations = ["python_database:1.0.0"]
+integrations = ["python_database:1.0.0", "python_openai:1.0.0", "python_gemini:1.0.0"]
 
 [nix]
 channel = "stable-25_05"

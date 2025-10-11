@@ -59,7 +59,13 @@ async function loadTransactions() {
                     <div class="grid-2">
                         <div class="form-group">
                             <label>Category</label>
-                            <input type="text" id="transaction-category">
+                            <div style="display: flex; gap: 8px;">
+                                <input type="text" id="transaction-category" style="flex: 1;">
+                                <button type="button" class="btn btn-secondary" onclick="suggestCategory()" title="AI Suggest Category">
+                                    <i class="fas fa-magic"></i> AI
+                                </button>
+                            </div>
+                            <small id="ai-category-suggestion" style="color: #666; display: none; margin-top: 4px;"></small>
                         </div>
                         <div class="form-group">
                             <label>Amount *</label>
@@ -157,5 +163,45 @@ async function deleteTransaction(id) {
         loadTransactions();
     } catch (error) {
         showAlert('Error: ' + error.message, 'error');
+    }
+}
+
+async function suggestCategory() {
+    const description = document.getElementById('transaction-description').value;
+    const amount = parseFloat(document.getElementById('transaction-amount').value);
+    const type = document.getElementById('transaction-type').value.toLowerCase();
+
+    if (!description || !amount) {
+        showAlert('Please enter description and amount first', 'warning');
+        return;
+    }
+
+    const suggestionElement = document.getElementById('ai-category-suggestion');
+    suggestionElement.style.display = 'block';
+    suggestionElement.innerHTML = '<i class="fas fa-spinner fa-spin"></i> AI is analyzing...';
+
+    try {
+        const result = await apiRequest('/ai/categorize-transaction', {
+            method: 'POST',
+            body: JSON.stringify({
+                description: description,
+                amount: amount,
+                transaction_type: type
+            })
+        });
+
+        const categoryInput = document.getElementById('transaction-category');
+        categoryInput.value = result.category;
+        
+        suggestionElement.innerHTML = `
+            <i class="fas fa-robot"></i> AI suggested: <strong>${result.category}</strong> 
+            (Confidence: ${(result.confidence * 100).toFixed(0)}%)
+            <br><small>${result.reasoning}</small>
+        `;
+        suggestionElement.style.color = result.confidence > 0.7 ? '#27ae60' : '#f39c12';
+
+    } catch (error) {
+        suggestionElement.style.display = 'none';
+        showAlert('AI categorization failed: ' + error.message, 'error');
     }
 }

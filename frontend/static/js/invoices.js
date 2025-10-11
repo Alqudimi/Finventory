@@ -132,6 +132,9 @@ function displayInvoices(invoices, customers) {
             <td class="text-right">${formatCurrency(inv.total)}</td>
             <td><span class="badge badge-${getStatusClass(inv.status)}">${inv.status}</span></td>
             <td>
+                <button class="btn btn-sm btn-primary" onclick="showAISummary(${inv.id})" title="AI Summary">
+                    <i class="fas fa-robot"></i>
+                </button>
                 <button class="btn btn-sm btn-danger" onclick="deleteInvoice(${inv.id})">
                     <i class="fas fa-trash"></i>
                 </button>
@@ -276,4 +279,37 @@ function getStatusClass(status) {
         'CANCELLED': 'danger'
     };
     return classes[status] || 'info';
+}
+
+async function showAISummary(invoiceId) {
+    try {
+        showAlert('AI is generating invoice summary...', 'info');
+        
+        const result = await apiRequest(`/ai/invoice/${invoiceId}/summary`);
+        
+        const modal = document.createElement('div');
+        modal.className = 'modal';
+        modal.style.display = 'flex';
+        modal.innerHTML = `
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-robot"></i> AI Invoice Summary</h2>
+                    <button class="close-modal" onclick="this.closest('.modal').remove()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="ai-summary-content">
+                        <p>${result.summary}</p>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="this.closest('.modal').remove()">Close</button>
+                </div>
+            </div>
+        `;
+        
+        document.body.appendChild(modal);
+        
+    } catch (error) {
+        showAlert('Failed to generate AI summary: ' + error.message, 'error');
+    }
 }

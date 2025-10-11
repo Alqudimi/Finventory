@@ -19,6 +19,7 @@ from .analytics import router as analytics_router
 from .barcodes import router as barcodes_router
 from .audit_logs import router as audit_logs_router
 from .batch_operations import router as batch_operations_router
+from .ai_features import router as ai_features_router
 
 __all__ = [
     "auth_router",
@@ -42,4 +43,5 @@ __all__ = [
     "barcodes_router",
     "audit_logs_router",
     "batch_operations_router",
+    "ai_features_router",
 ]
