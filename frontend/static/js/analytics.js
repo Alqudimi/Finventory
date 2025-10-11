@@ -61,6 +61,18 @@ async function loadAnalytics() {
                     <div id="expenses-by-category" class="loading">Loading...</div>
                 </div>
             </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-money-bill-wave"></i> AI Cash Flow Forecast</h3>
+                    <button class="btn btn-primary" onclick="loadCashFlowForecast()">
+                        <i class="fas fa-sync"></i> Generate Forecast
+                    </button>
+                </div>
+                <div id="cash-flow-forecast" class="loading" style="min-height: 200px; display: flex; align-items: center; justify-content: center;">
+                    <p>Click "Generate Forecast" to see AI-powered cash flow predictions</p>
+                </div>
+            </div>
         </div>
     `;
 
@@ -111,5 +123,78 @@ async function loadAnalytics() {
 
     } catch (error) {
         showAlert('Error loading analytics: ' + error.message, 'error');
+    }
+}
+
+async function loadCashFlowForecast() {
+    const container = document.getElementById('cash-flow-forecast');
+    container.innerHTML = '<div style="text-align: center; padding: 40px;"><i class="fas fa-spinner fa-spin fa-2x"></i><br><br>AI is forecasting cash flow...</div>';
+    
+    try {
+        const forecast = await apiRequest('/ai/cash-flow-forecast');
+        
+        const getTrendIcon = (trend) => {
+            if (trend === 'growing' || trend === 'positive') return '<i class="fas fa-arrow-up" style="color: #27ae60;"></i>';
+            if (trend === 'declining' || trend === 'negative') return '<i class="fas fa-arrow-down" style="color: #e74c3c;"></i>';
+            return '<i class="fas fa-minus" style="color: #f39c12;"></i>';
+        };
+        
+        container.innerHTML = `
+            <div class="cash-flow-content">
+                <div class="forecast-periods">
+                    <div class="forecast-period">
+                        <h4>30 Days</h4>
+                        <div class="period-value ${forecast.next_30_days >= 0 ? 'positive' : 'negative'}">
+                            ${formatCurrency(forecast.next_30_days)}
+                        </div>
+                    </div>
+                    <div class="forecast-period">
+                        <h4>60 Days</h4>
+                        <div class="period-value ${forecast.next_60_days >= 0 ? 'positive' : 'negative'}">
+                            ${formatCurrency(forecast.next_60_days)}
+                        </div>
+                    </div>
+                    <div class="forecast-period">
+                        <h4>90 Days</h4>
+                        <div class="period-value ${forecast.next_90_days >= 0 ? 'positive' : 'negative'}">
+                            ${formatCurrency(forecast.next_90_days)}
+                        </div>
+                    </div>
+                    <div class="forecast-trend">
+                        <h4>Trend</h4>
+                        <div class="trend-value">
+                            ${getTrendIcon(forecast.trend)} ${forecast.trend.toUpperCase()}
+                        </div>
+                    </div>
+                </div>
+                
+                ${forecast.insights.length > 0 ? `
+                <div class="forecast-section">
+                    <h4><i class="fas fa-lightbulb"></i> AI Insights</h4>
+                    <ul class="forecast-list">
+                        ${forecast.insights.map(insight => `<li>${insight}</li>`).join('')}
+                    </ul>
+                </div>
+                ` : ''}
+                
+                ${forecast.warnings.length > 0 ? `
+                <div class="forecast-section warnings">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Warnings & Recommendations</h4>
+                    <ul class="forecast-list">
+                        ${forecast.warnings.map(warning => `<li>${warning}</li>`).join('')}
+                    </ul>
+                </div>
+                ` : ''}
+            </div>
+        `;
+        
+    } catch (error) {
+        container.innerHTML = `
+            <div class="error-state">
+                <i class="fas fa-exclamation-circle"></i>
+                <p>Failed to load cash flow forecast: ${error.message}</p>
+            </div>
+        `;
+        showAlert('Cash flow forecast failed: ' + error.message, 'error');
     }
 }

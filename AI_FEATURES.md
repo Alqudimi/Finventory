@@ -158,6 +158,144 @@ This accounting and inventory management system has been enhanced with cutting-e
 
 ---
 
+### 6. **AI Demand Forecasting**
+
+**Location**: Products Page (`/products.html`)
+
+**What it does**: Predicts future product demand based on historical sales patterns, seasonal trends, and inventory movements.
+
+**How to use**:
+1. Navigate to Products page
+2. Click the "Forecast Demand" icon (📊) next to any product
+3. View AI-generated demand predictions and reorder recommendations
+
+**API Endpoint**: `GET /api/ai/demand-forecast/{product_id}`
+
+**Forecast includes**:
+- **Predicted Demand**: Estimated units needed for next period
+- **Trend Analysis**: Growing, stable, or declining demand
+- **Reorder Point**: Optimal inventory level to maintain
+- **Confidence Score**: AI prediction accuracy (0-100%)
+- **Insights**: Key factors influencing demand
+
+**Benefits**:
+- Prevent stockouts with accurate demand predictions
+- Optimize inventory levels and reduce holding costs
+- Make data-driven purchasing decisions
+- Identify seasonal trends and patterns
+
+---
+
+### 7. **AI Fraud Detection**
+
+**Location**: Transactions Page (`/transactions.html`)
+
+**What it does**: Analyzes financial transactions to detect suspicious patterns, anomalies, and potential fraud.
+
+**How to use**:
+1. Navigate to Transactions page
+2. Click the "Check Fraud" icon (🔍) next to any transaction
+3. View AI fraud analysis with risk assessment
+
+**API Endpoint**: `GET /api/ai/fraud-detection?transaction_id={id}`
+
+**Analysis includes**:
+- **Risk Score**: 0-100 fraud probability score
+- **Status**: Low Risk, Medium Risk, or High Risk
+- **Suspicious Patterns**: Identified anomalies and red flags
+- **Recommendations**: Actions to take based on risk level
+
+**Risk Indicators**:
+- Unusual transaction amounts
+- Irregular timing patterns
+- Atypical merchant categories
+- Velocity anomalies
+- Account behavior changes
+
+**Benefits**:
+- Early detection of fraudulent transactions
+- Protect business from financial losses
+- Automated risk assessment
+- Compliance with fraud prevention standards
+
+---
+
+### 8. **AI Cash Flow Forecasting**
+
+**Location**: Analytics Page (`/analytics.html`)
+
+**What it does**: Predicts future cash flow for 30, 60, and 90-day periods based on historical data, trends, and business patterns.
+
+**How to use**:
+1. Navigate to Analytics page
+2. View the "AI Cash Flow Forecast" section
+3. See predictions automatically calculated from your financial data
+
+**API Endpoint**: `GET /api/ai/cash-flow-forecast`
+
+**Forecast provides**:
+- **30-Day Projection**: Near-term cash flow estimate
+- **60-Day Projection**: Medium-term cash outlook
+- **90-Day Projection**: Long-term cash planning
+- **Trend Analysis**: Growing, declining, or stable trajectory
+- **AI Insights**: Key factors affecting cash flow
+- **Warnings**: Potential cash crunches and recommendations
+
+**Analysis considers**:
+- Historical income patterns
+- Expense trends
+- Outstanding invoices
+- Recurring payments
+- Seasonal variations
+
+**Benefits**:
+- Proactive cash flow management
+- Avoid cash shortages and overdrafts
+- Plan investments and expenses strategically
+- Make informed financial decisions
+
+---
+
+### 9. **AI Smart Business Alerts**
+
+**Location**: Header Notification Bell (All Pages)
+
+**What it does**: Monitors business operations and generates intelligent, priority-based alerts for critical events, opportunities, and risks.
+
+**How to use**:
+1. Click the bell icon (🔔) in the header on any page
+2. View AI-generated smart alerts organized by priority
+3. See action items for each alert
+
+**API Endpoint**: `GET /api/ai/smart-alerts`
+
+**Alert Types**:
+- **Low Stock Warnings**: Products needing replenishment
+- **Payment Reminders**: Overdue invoices and collections
+- **Cash Flow Alerts**: Liquidity concerns and opportunities
+- **Budget Notifications**: Budget thresholds and variances
+- **Performance Insights**: Sales trends and achievements
+- **Risk Warnings**: Potential business risks
+
+**Priority Levels**:
+- **High Priority**: Urgent action required (red)
+- **Medium Priority**: Important but not urgent (orange)
+- **Low Priority**: Informational (blue)
+
+**Alert Components**:
+- Alert type and description
+- Priority indicator
+- Specific message with details
+- Action items and next steps
+
+**Benefits**:
+- Never miss critical business events
+- Proactive issue resolution
+- Prioritized action items
+- Comprehensive business monitoring
+
+---
+
 ## 🛠️ Technical Implementation
 
 ### Backend Architecture
@@ -205,6 +343,10 @@ This accounting and inventory management system has been enhanced with cutting-e
 | `/api/ai/financial-insights` | GET | Get comprehensive financial analysis |
 | `/api/ai/chat` | POST | Chat with AI business assistant |
 | `/api/ai/invoice/{id}/summary` | GET | Generate invoice summary |
+| `/api/ai/demand-forecast/{product_id}` | GET | Predict product demand and trends |
+| `/api/ai/fraud-detection?transaction_id={id}` | GET | Detect fraudulent transactions |
+| `/api/ai/cash-flow-forecast` | GET | Forecast 30/60/90-day cash flow |
+| `/api/ai/smart-alerts` | GET | Get intelligent business alerts |
 
 ---
 
@@ -305,14 +447,18 @@ GEMINI_API_KEY=your_gemini_api_key_here
 ## 🚀 Future Enhancements
 
 Potential AI features for future releases:
-- Predictive inventory forecasting
+- ~~Predictive inventory forecasting~~ ✅ **IMPLEMENTED**
+- ~~AI-powered fraud detection~~ ✅ **IMPLEMENTED**
+- ~~Cash flow forecasting~~ ✅ **IMPLEMENTED**
+- ~~Smart business alerts~~ ✅ **IMPLEMENTED**
 - Automated invoice payment reminders
-- AI-powered fraud detection
 - Customer behavior analysis
 - Automated report generation
 - Voice-activated assistant
 - Multi-language support
 - Expense optimization suggestions
+- Supplier performance analysis
+- AI-powered price optimization
 
 ---
 
@@ -324,6 +470,7 @@ Potential AI features for future releases:
 
 ---
 
-**Last Updated**: October 2025  
+**Last Updated**: October 11, 2025  
 **AI Model**: Google Gemini 2.5 Flash & Pro  
-**Integration**: Replit Python Environment
+**Total AI Features**: 9 AI-powered capabilities  
+**Integration**: Replit Python Environment with PostgreSQL

@@ -33,6 +33,38 @@ class FinancialInsight(BaseModel):
     opportunities: List[str]
 
 
+class DemandForecast(BaseModel):
+    product_name: str
+    predicted_demand: int
+    confidence: float
+    reasoning: str
+    recommended_reorder_quantity: int
+    trend: str
+
+
+class FraudAnalysis(BaseModel):
+    is_suspicious: bool
+    risk_score: float
+    reasons: List[str]
+    recommendations: List[str]
+
+
+class CashFlowForecast(BaseModel):
+    next_30_days: float
+    next_60_days: float
+    next_90_days: float
+    trend: str
+    insights: List[str]
+    warnings: List[str]
+
+
+class SmartAlert(BaseModel):
+    alert_type: str
+    priority: str
+    message: str
+    action_items: List[str]
+
+
 def categorize_transaction(description: str, amount: float, transaction_type: str) -> Dict:
     """Use AI to automatically categorize a transaction."""
     try:
@@ -224,3 +256,229 @@ Create a brief, professional summary suitable for email or reports.
     except Exception as e:
         logging.error(f"Failed to generate invoice summary: {e}")
         return f"Invoice {invoice_data.get('invoice_number')} - ${invoice_data.get('total', 0)}"
+
+
+def forecast_product_demand(product_data: Dict, sales_history: List[Dict]) -> Dict:
+    """AI-powered inventory demand forecasting based on historical sales data."""
+    try:
+        system_prompt = (
+            "You are an inventory demand forecasting expert. Analyze the product's sales history "
+            "and predict future demand. Consider seasonality, trends, and patterns. Provide accurate "
+            "predictions with confidence scores and reorder quantity recommendations."
+        )
+
+        sales_summary = "\n".join([
+            f"- Date: {sale.get('date')}, Quantity: {sale.get('quantity')}, Revenue: ${sale.get('revenue', 0)}"
+            for sale in sales_history[-20:]
+        ])
+
+        prompt = f"""
+Product: {product_data.get('name')}
+Category: {product_data.get('category')}
+Current Stock: {product_data.get('current_stock', 0)}
+Reorder Level: {product_data.get('reorder_level', 0)}
+
+Recent Sales History (last 20 transactions):
+{sales_summary if sales_summary else "No recent sales data"}
+
+Total Sales (all time): {len(sales_history)} transactions
+Average Monthly Sales: {product_data.get('avg_monthly_sales', 0)} units
+
+Predict the demand for the next 30 days and provide reorder recommendations.
+"""
+
+        response = client.models.generate_content(
+            model="gemini-2.5-pro",
+            contents=[types.Content(role="user", parts=[types.Part(text=prompt)])],
+            config=types.GenerateContentConfig(
+                system_instruction=system_prompt,
+                response_mime_type="application/json",
+                response_schema=DemandForecast,
+            ),
+        )
+
+        if response.text:
+            data = json.loads(response.text)
+            return DemandForecast(**data).dict()
+        else:
+            raise ValueError("Empty response from model")
+
+    except Exception as e:
+        logging.error(f"Failed to forecast demand: {e}")
+        return {
+            "product_name": product_data.get('name', 'Unknown'),
+            "predicted_demand": 0,
+            "confidence": 0.0,
+            "reasoning": f"Error: {str(e)}",
+            "recommended_reorder_quantity": 0,
+            "trend": "unknown"
+        }
+
+
+def detect_transaction_fraud(transaction_data: Dict, user_history: List[Dict]) -> Dict:
+    """AI-powered fraud detection for suspicious transactions."""
+    try:
+        system_prompt = (
+            "You are a financial fraud detection expert. Analyze the transaction against the user's "
+            "historical patterns and identify any suspicious activity. Consider amount, frequency, "
+            "timing, and patterns. Provide a risk score (0-1) and specific reasons for any concerns."
+        )
+
+        history_summary = "\n".join([
+            f"- Date: {t.get('date')}, Amount: ${t.get('amount')}, Type: {t.get('type')}, Category: {t.get('category')}"
+            for t in user_history[-15:]
+        ])
+
+        prompt = f"""
+Current Transaction:
+- Amount: ${transaction_data.get('amount')}
+- Type: {transaction_data.get('type')}
+- Description: {transaction_data.get('description')}
+- Category: {transaction_data.get('category', 'Not specified')}
+- Time: {transaction_data.get('date')}
+
+Recent Transaction History (last 15):
+{history_summary if history_summary else "No transaction history"}
+
+Average Transaction Amount: ${transaction_data.get('avg_amount', 0)}
+Typical Categories: {', '.join(transaction_data.get('typical_categories', []))}
+
+Analyze this transaction for fraud or suspicious activity.
+"""
+
+        response = client.models.generate_content(
+            model="gemini-2.5-pro",
+            contents=[types.Content(role="user", parts=[types.Part(text=prompt)])],
+            config=types.GenerateContentConfig(
+                system_instruction=system_prompt,
+                response_mime_type="application/json",
+                response_schema=FraudAnalysis,
+            ),
+        )
+
+        if response.text:
+            data = json.loads(response.text)
+            return FraudAnalysis(**data).dict()
+        else:
+            raise ValueError("Empty response from model")
+
+    except Exception as e:
+        logging.error(f"Failed to detect fraud: {e}")
+        return {
+            "is_suspicious": False,
+            "risk_score": 0.0,
+            "reasons": [f"Error: {str(e)}"],
+            "recommendations": ["Unable to analyze at this time"]
+        }
+
+
+def forecast_cash_flow(financial_data: Dict) -> Dict:
+    """AI-powered cash flow forecasting for next 30, 60, and 90 days."""
+    try:
+        system_prompt = (
+            "You are a financial forecasting expert. Analyze the business's financial data "
+            "and predict cash flow for the next 30, 60, and 90 days. Consider revenue trends, "
+            "expenses, outstanding invoices, and seasonal patterns. Provide accurate predictions "
+            "with insights and warnings."
+        )
+
+        prompt = f"""
+Current Financial Status:
+- Current Cash Balance: ${financial_data.get('current_balance', 0)}
+- Monthly Revenue (avg): ${financial_data.get('avg_monthly_revenue', 0)}
+- Monthly Expenses (avg): ${financial_data.get('avg_monthly_expenses', 0)}
+- Outstanding Invoices: ${financial_data.get('outstanding_invoices', 0)}
+- Upcoming Bills: ${financial_data.get('upcoming_bills', 0)}
+- Revenue Trend: {financial_data.get('revenue_trend', 'stable')}
+- Expense Trend: {financial_data.get('expense_trend', 'stable')}
+
+Recent Monthly Performance:
+{financial_data.get('monthly_summary', 'No data available')}
+
+Forecast cash flow for the next 30, 60, and 90 days.
+"""
+
+        response = client.models.generate_content(
+            model="gemini-2.5-pro",
+            contents=[types.Content(role="user", parts=[types.Part(text=prompt)])],
+            config=types.GenerateContentConfig(
+                system_instruction=system_prompt,
+                response_mime_type="application/json",
+                response_schema=CashFlowForecast,
+            ),
+        )
+
+        if response.text:
+            data = json.loads(response.text)
+            return CashFlowForecast(**data).dict()
+        else:
+            raise ValueError("Empty response from model")
+
+    except Exception as e:
+        logging.error(f"Failed to forecast cash flow: {e}")
+        return {
+            "next_30_days": 0.0,
+            "next_60_days": 0.0,
+            "next_90_days": 0.0,
+            "trend": "unknown",
+            "insights": [f"Error: {str(e)}"],
+            "warnings": ["Unable to generate forecast at this time"]
+        }
+
+
+def generate_smart_alerts(business_data: Dict) -> List[Dict]:
+    """Generate AI-powered smart alerts based on business patterns and anomalies."""
+    try:
+        system_prompt = (
+            "You are a business intelligence assistant. Analyze the business data and generate "
+            "smart, actionable alerts for important events, anomalies, opportunities, or risks. "
+            "Prioritize alerts as 'high', 'medium', or 'low' and provide specific action items."
+        )
+
+        prompt = f"""
+Business Summary:
+- Total Revenue (this month): ${business_data.get('monthly_revenue', 0)}
+- Total Expenses (this month): ${business_data.get('monthly_expenses', 0)}
+- Profit Margin: {business_data.get('profit_margin', 0)}%
+- Low Stock Items: {business_data.get('low_stock_count', 0)}
+- Overdue Invoices: {business_data.get('overdue_invoices_count', 0)} (${business_data.get('overdue_amount', 0)})
+- Cash Flow Status: {business_data.get('cash_flow_status', 'normal')}
+- Recent Anomalies: {business_data.get('anomalies', 'None detected')}
+- Growth Rate: {business_data.get('growth_rate', 0)}%
+
+Recent Trends:
+{business_data.get('trend_summary', 'No significant trends')}
+
+Generate 3-5 smart alerts with action items for the business owner.
+"""
+
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=[types.Content(role="user", parts=[types.Part(text=prompt)])],
+            config=types.GenerateContentConfig(
+                system_instruction=system_prompt + " Return a JSON array of alerts.",
+                response_mime_type="application/json",
+            ),
+        )
+
+        if response.text:
+            alerts_data = json.loads(response.text)
+            if isinstance(alerts_data, dict) and 'alerts' in alerts_data:
+                return alerts_data['alerts']
+            elif isinstance(alerts_data, list):
+                return [SmartAlert(**alert).dict() for alert in alerts_data]
+            else:
+                return []
+        else:
+            raise ValueError("Empty response from model")
+
+    except Exception as e:
+        logging.error(f"Failed to generate smart alerts: {e}")
+        return [
+            {
+                "alert_type": "system_error",
+                "priority": "low",
+                "message": "Unable to generate smart alerts at this time",
+                "action_items": ["Try again later"]
+            }
+        ]

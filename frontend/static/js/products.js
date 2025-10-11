@@ -129,6 +129,9 @@ function displayProducts(products) {
                 <button class="btn btn-sm btn-danger" onclick="deleteProduct(${p.id})">
                     <i class="fas fa-trash"></i>
                 </button>
+                <button class="btn btn-sm btn-success" onclick="showDemandForecast(${p.id})" title="AI Demand Forecast">
+                    <i class="fas fa-chart-line"></i>
+                </button>
             </td>
         </tr>
     `}).join('');
@@ -261,5 +264,63 @@ async function generateDescription() {
     } catch (error) {
         statusElement.style.display = 'none';
         showAlert('AI description generation failed: ' + error.message, 'error');
+    }
+}
+
+async function showDemandForecast(productId) {
+    try {
+        showAlert('AI is analyzing demand patterns...', 'info');
+        
+        const forecast = await apiRequest(`/ai/demand-forecast/${productId}`);
+        
+        const modal = document.createElement('div');
+        modal.className = 'modal';
+        modal.style.display = 'flex';
+        
+        const getTrendIcon = (trend) => {
+            if (trend === 'growing' || trend === 'increasing') return '<i class="fas fa-arrow-up" style="color: #27ae60;"></i>';
+            if (trend === 'declining' || trend === 'decreasing') return '<i class="fas fa-arrow-down" style="color: #e74c3c;"></i>';
+            return '<i class="fas fa-minus" style="color: #f39c12;"></i>';
+        };
+        
+        modal.innerHTML = `
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-chart-line"></i> AI Demand Forecast: ${forecast.product_name}</h2>
+                    <button class="close-modal" onclick="this.closest('.modal').remove()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="ai-forecast-content">
+                        <div class="forecast-summary">
+                            <div class="forecast-metric">
+                                <h3>Predicted Demand (30 days)</h3>
+                                <div class="metric-value">${forecast.predicted_demand} units</div>
+                                <small>Confidence: ${(forecast.confidence * 100).toFixed(0)}%</small>
+                            </div>
+                            <div class="forecast-metric">
+                                <h3>Trend</h3>
+                                <div class="metric-value">${getTrendIcon(forecast.trend)} ${forecast.trend}</div>
+                            </div>
+                            <div class="forecast-metric">
+                                <h3>Recommended Reorder</h3>
+                                <div class="metric-value">${forecast.recommended_reorder_quantity} units</div>
+                            </div>
+                        </div>
+                        <div class="forecast-reasoning">
+                            <h3><i class="fas fa-brain"></i> AI Analysis</h3>
+                            <p>${forecast.reasoning}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="this.closest('.modal').remove()">Close</button>
+                </div>
+            </div>
+        `;
+        
+        document.body.appendChild(modal);
+        
+    } catch (error) {
+        showAlert('Demand forecast failed: ' + error.message, 'error');
     }
 }

@@ -9,7 +9,6 @@ dependencies = [
     "email-validator>=2.3.0",
     "fastapi>=0.118.3",
     "google-genai>=1.43.0",
-    "openai>=2.3.0",
     "passlib[bcrypt]>=1.7.4",
     "psycopg2-binary>=2.9.11",
     "pydantic>=2.12.0",

@@ -115,6 +115,9 @@ function displayTransactions(transactions) {
             <td class="text-right">${formatCurrency(t.amount)}</td>
             <td>${t.reference || '-'}</td>
             <td>
+                <button class="btn btn-sm btn-warning" onclick="checkFraud(${t.id})" title="AI Fraud Detection">
+                    <i class="fas fa-shield-alt"></i>
+                </button>
                 <button class="btn btn-sm btn-danger" onclick="deleteTransaction(${t.id})">
                     <i class="fas fa-trash"></i>
                 </button>
@@ -203,5 +206,79 @@ async function suggestCategory() {
     } catch (error) {
         suggestionElement.style.display = 'none';
         showAlert('AI categorization failed: ' + error.message, 'error');
+    }
+}
+
+async function checkFraud(transactionId) {
+    try {
+        showAlert('AI is analyzing for fraud patterns...', 'info');
+        
+        const analysis = await apiRequest(`/ai/fraud-detection?transaction_id=${transactionId}`, {
+            method: 'POST'
+        });
+        
+        const modal = document.createElement('div');
+        modal.className = 'modal';
+        modal.style.display = 'flex';
+        
+        const getRiskLevel = (score) => {
+            if (score >= 0.7) return { level: 'HIGH', color: '#e74c3c', icon: 'exclamation-triangle' };
+            if (score >= 0.4) return { level: 'MEDIUM', color: '#f39c12', icon: 'exclamation-circle' };
+            return { level: 'LOW', color: '#27ae60', icon: 'check-circle' };
+        };
+        
+        const risk = getRiskLevel(analysis.risk_score);
+        
+        modal.innerHTML = `
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-shield-alt"></i> AI Fraud Detection Analysis</h2>
+                    <button class="close-modal" onclick="this.closest('.modal').remove()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="fraud-analysis-content">
+                        <div class="fraud-summary">
+                            <div class="fraud-status ${analysis.is_suspicious ? 'suspicious' : 'normal'}">
+                                <i class="fas fa-${risk.icon}" style="color: ${risk.color};"></i>
+                                <h3>${analysis.is_suspicious ? 'SUSPICIOUS ACTIVITY DETECTED' : 'No Fraud Detected'}</h3>
+                            </div>
+                            <div class="risk-meter">
+                                <h4>Risk Score</h4>
+                                <div class="risk-bar">
+                                    <div class="risk-fill" style="width: ${(analysis.risk_score * 100).toFixed(0)}%; background: ${risk.color};"></div>
+                                </div>
+                                <p style="color: ${risk.color}; font-weight: bold;">${risk.level} RISK (${(analysis.risk_score * 100).toFixed(0)}%)</p>
+                            </div>
+                        </div>
+                        
+                        ${analysis.reasons.length > 0 ? `
+                        <div class="fraud-reasons">
+                            <h4><i class="fas fa-list"></i> Analysis Findings</h4>
+                            <ul>
+                                ${analysis.reasons.map(reason => `<li>${reason}</li>`).join('')}
+                            </ul>
+                        </div>
+                        ` : ''}
+                        
+                        ${analysis.recommendations.length > 0 ? `
+                        <div class="fraud-recommendations">
+                            <h4><i class="fas fa-lightbulb"></i> Recommendations</h4>
+                            <ul>
+                                ${analysis.recommendations.map(rec => `<li>${rec}</li>`).join('')}
+                            </ul>
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="this.closest('.modal').remove()">Close</button>
+                </div>
+            </div>
+        `;
+        
+        document.body.appendChild(modal);
+        
+    } catch (error) {
+        showAlert('Fraud detection failed: ' + error.message, 'error');
     }
 }

@@ -162,8 +162,67 @@ function toggleUserMenu() {
     if (userMenu) userMenu.classList.toggle('active');
 }
 
-function showNotifications() {
-    showAlert('You have 3 pending notifications:\n• Low stock alert for 5 products\n• New invoice payment received\n• Budget threshold reached', 'info');
+async function showNotifications() {
+    try {
+        const alerts = await apiRequest('/ai/smart-alerts');
+        
+        const modal = document.createElement('div');
+        modal.className = 'modal';
+        modal.style.display = 'flex';
+        
+        const getPriorityIcon = (priority) => {
+            if (priority === 'high') return { icon: 'exclamation-triangle', color: '#e74c3c' };
+            if (priority === 'medium') return { icon: 'exclamation-circle', color: '#f39c12' };
+            return { icon: 'info-circle', color: '#3498db' };
+        };
+        
+        const alertsHTML = alerts.length > 0 ? alerts.map(alert => {
+            const priority = getPriorityIcon(alert.priority);
+            return `
+                <div class="smart-alert-item ${alert.priority}-priority">
+                    <div class="alert-header">
+                        <i class="fas fa-${priority.icon}" style="color: ${priority.color};"></i>
+                        <h4>${alert.alert_type.replace(/_/g, ' ').toUpperCase()}</h4>
+                        <span class="priority-badge ${alert.priority}">${alert.priority.toUpperCase()}</span>
+                    </div>
+                    <p class="alert-message">${alert.message}</p>
+                    ${alert.action_items && alert.action_items.length > 0 ? `
+                        <div class="alert-actions">
+                            <strong>Action Items:</strong>
+                            <ul>
+                                ${alert.action_items.map(item => `<li>${item}</li>`).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }).join('') : '<div class="empty-state">No alerts at this time. Your business is running smoothly!</div>';
+        
+        modal.innerHTML = `
+            <div class="modal-content" style="max-width: 800px;">
+                <div class="modal-header">
+                    <h2><i class="fas fa-bell"></i> AI Smart Business Alerts</h2>
+                    <button class="close-modal" onclick="this.closest('.modal').remove()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="smart-alerts-container">
+                        ${alertsHTML}
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="this.closest('.modal').remove()">Close</button>
+                    <button class="btn btn-secondary" onclick="this.closest('.modal').remove(); showNotifications();">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                </div>
+            </div>
+        `;
+        
+        document.body.appendChild(modal);
+        
+    } catch (error) {
+        showAlert('Failed to load smart alerts: ' + error.message, 'error');
+    }
 }
 
 function showProfile() {
