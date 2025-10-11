@@ -11,7 +11,10 @@ from pydantic import BaseModel
 # - Note that the newest Gemini model series is "gemini-2.5-flash" or gemini-2.5-pro"
 #   - do not change this unless explicitly requested by the user
 # This API key is from Gemini Developer API Key, not vertex AI API Key
-client = genai.Client(api_key=os.environ.get("GEMINI_API_KEY"))
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
+client = None
+if GEMINI_API_KEY:
+    client = genai.Client(api_key=GEMINI_API_KEY)
 
 
 class TransactionCategory(BaseModel):
@@ -67,6 +70,13 @@ class SmartAlert(BaseModel):
 
 def categorize_transaction(description: str, amount: float, transaction_type: str) -> Dict:
     """Use AI to automatically categorize a transaction."""
+    if not client:
+        return {
+            "category": "Other",
+            "confidence": 0.0,
+            "reasoning": "AI features not available - GEMINI_API_KEY not configured"
+        }
+    
     try:
         system_prompt = (
             "You are a financial transaction categorization expert. "
@@ -112,6 +122,13 @@ Categorize this transaction.
 
 def generate_product_description(product_name: str, category: str, price: float, existing_description: Optional[str] = None) -> Dict:
     """Generate smart product descriptions with AI."""
+    if not client:
+        return {
+            "description": f"High-quality {product_name} in the {category} category.",
+            "features": ["Quality product", "Reliable performance"],
+            "selling_points": ["Great value for money", "AI features not available"]
+        }
+    
     try:
         system_prompt = (
             "You are a professional product copywriter. Generate compelling, "
@@ -154,6 +171,14 @@ Generate a compelling product description with key features and selling points.
 
 def generate_financial_insights(financial_data: Dict) -> Dict:
     """Generate AI-powered financial insights and recommendations."""
+    if not client:
+        return {
+            "insights": ["AI features not available - GEMINI_API_KEY not configured"],
+            "recommendations": ["Please configure AI to get insights."],
+            "risk_factors": ["Unable to analyze without AI."],
+            "opportunities": ["Configure AI to discover opportunities."]
+        }
+    
     try:
         system_prompt = (
             "You are a financial advisor and business analyst. Analyze the financial data "
@@ -202,6 +227,9 @@ Provide comprehensive financial insights and recommendations.
 
 def chat_with_ai_assistant(user_message: str, business_context: Optional[Dict] = None) -> str:
     """AI-powered business assistant for answering queries."""
+    if not client:
+        return "AI assistant is not available. Please configure GEMINI_API_KEY to use this feature."
+    
     try:
         system_prompt = (
             "You are a helpful business and accounting assistant. Answer questions about "
@@ -232,6 +260,9 @@ def chat_with_ai_assistant(user_message: str, business_context: Optional[Dict] =
 
 def generate_invoice_summary(invoice_data: Dict) -> str:
     """Generate intelligent invoice summaries."""
+    if not client:
+        return f"Invoice {invoice_data.get('invoice_number')} for {invoice_data.get('customer_name')} - ${invoice_data.get('total', 0)}"
+    
     try:
         prompt = f"""
 Generate a professional, concise summary for this invoice:
@@ -260,6 +291,16 @@ Create a brief, professional summary suitable for email or reports.
 
 def forecast_product_demand(product_data: Dict, sales_history: List[Dict]) -> Dict:
     """AI-powered inventory demand forecasting based on historical sales data."""
+    if not client:
+        return {
+            "product_name": product_data.get('name', 'Unknown'),
+            "predicted_demand": 0,
+            "confidence": 0.0,
+            "reasoning": "AI features not available - GEMINI_API_KEY not configured",
+            "recommended_reorder_quantity": 0,
+            "trend": "unknown"
+        }
+    
     try:
         system_prompt = (
             "You are an inventory demand forecasting expert. Analyze the product's sales history "
@@ -317,6 +358,14 @@ Predict the demand for the next 30 days and provide reorder recommendations.
 
 def detect_transaction_fraud(transaction_data: Dict, user_history: List[Dict]) -> Dict:
     """AI-powered fraud detection for suspicious transactions."""
+    if not client:
+        return {
+            "is_suspicious": False,
+            "risk_score": 0.0,
+            "reasons": ["AI features not available - GEMINI_API_KEY not configured"],
+            "recommendations": ["Configure AI to enable fraud detection"]
+        }
+    
     try:
         system_prompt = (
             "You are a financial fraud detection expert. Analyze the transaction against the user's "
@@ -374,6 +423,16 @@ Analyze this transaction for fraud or suspicious activity.
 
 def forecast_cash_flow(financial_data: Dict) -> Dict:
     """AI-powered cash flow forecasting for next 30, 60, and 90 days."""
+    if not client:
+        return {
+            "next_30_days": 0.0,
+            "next_60_days": 0.0,
+            "next_90_days": 0.0,
+            "trend": "unknown",
+            "insights": ["AI features not available - GEMINI_API_KEY not configured"],
+            "warnings": ["Configure AI to enable cash flow forecasting"]
+        }
+    
     try:
         system_prompt = (
             "You are a financial forecasting expert. Analyze the business's financial data "
@@ -428,6 +487,16 @@ Forecast cash flow for the next 30, 60, and 90 days.
 
 def generate_smart_alerts(business_data: Dict) -> List[Dict]:
     """Generate AI-powered smart alerts based on business patterns and anomalies."""
+    if not client:
+        return [
+            {
+                "alert_type": "ai_unavailable",
+                "priority": "low",
+                "message": "AI features not available - GEMINI_API_KEY not configured",
+                "action_items": ["Configure GEMINI_API_KEY to enable smart alerts"]
+            }
+        ]
+    
     try:
         system_prompt = (
             "You are a business intelligence assistant. Analyze the business data and generate "

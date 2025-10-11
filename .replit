@@ -1,4 +1,4 @@
-modules = ["python-3.11", "nodejs-20", "web"]
+modules = ["web", "python-3.11", "nodejs-20"]
 [agent]
 expertMode = true
 integrations = ["python_database:1.0.0", "python_openai:1.0.0", "python_gemini:1.0.0"]
@@ -34,10 +34,6 @@ waitForPort = 5000
 [[ports]]
 localPort = 5000
 externalPort = 80
-
-[[ports]]
-localPort = 33149
-externalPort = 3003
 
 [[ports]]
 localPort = 33261
