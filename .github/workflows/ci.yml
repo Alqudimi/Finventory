@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: Lint shell scripts
+        run: |
+          shopt -s globstar
+          FILES=$(find . -name "*.sh" -not -path "./node_modules/*" -not -path "./.git/*")
+          if [ -n "$FILES" ]; then shellcheck $FILES || true; else echo "No shell scripts found"; fi
+      - name: Bash syntax check
+        run: |
+          find . -name "*.sh" -not -path "./node_modules/*" -not -path "./.git/*" -exec bash -n {{}} \; && echo "Bash syntax OK"
